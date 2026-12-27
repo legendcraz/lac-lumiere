@@ -70,3 +70,8 @@ footer{color:var(--gold);font-size:13px;margin-top:22px;letter-spacing:.06em}
 .support svg:last-child{width:16px;height:16px}
 .support:focus-visible{outline-offset:4px}
 @media(max-height:600px){dialog{padding:18px 24px}dialog img{width:42px}dialog p{margin:10px 0}dialog footer{margin-top:12px}}
+
+dialog{max-height:90dvh;overflow:auto}
+.legal{margin-top:12px;font-size:13px}
+.legal summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.legal pre{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 system-ui}

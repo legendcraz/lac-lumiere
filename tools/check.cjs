@@ -50,3 +50,7 @@ assert.equal(read('.github/FUNDING.yml').trim(), 'custom: ["' + supportUrl + '"]
 assert.ok(read('README.md').includes('](' + supportUrl + ')'));
 assert.ok(read('pages/template.html').includes('href="' + supportUrl + '"'));
 console.log('Verified', order.length, 'scripts and', keys.length, 'settings.');
+
+assert.ok(read('LICENSE').startsWith('Lumenvale Studio Community License 1.0'));
+assert.ok(read('pages/template.html').includes('<!-- notices -->'));
+assert.ok(read('pages/template.html').includes('v'+read('CHANGELOG.md').match(/^## ([0-9.]+)/m)[1]));

@@ -33,6 +33,17 @@ City mode sends custom place names to the Open-Meteo geocoder and coordinates to
 
 Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geocoding data by [GeoNames](https://www.geonames.org/).
 
+## License and privacy
+
+Lac Lumière is free for personal use. You can study the source, make private
+changes and feature the town in monetized videos and streams with credit.
+Public reuploads, commercial reuse of the code and distribution of modified
+editions require written permission. This is a source-available project.
+
+[Community License 1.0](LICENSE) | [Credits](THIRD_PARTY_NOTICES.md) | [Privacy](PRIVACY.md) | [Contributing](CONTRIBUTING.md)
+
+For permission requests, open an issue describing your intended use.
+
 ## Support Lumenvale Studio
 
 If you enjoy watching the town come to life, you can leave a one-time tip to help fund future updates. Lac Lumière is free to use.
@@ -50,3 +61,5 @@ See the [change log](CHANGELOG.md) for recent work. When reporting visual issues
 Run `node tools/pages.cjs` to build the static demo in `_site/`. Open `_site/index.html` to preview it locally. All assets use relative paths so the same directory works under a GitHub Pages project subpath. Only the contents of `_site/` belong in the site artifact. Building is local and does not deploy anything.
 
 Use `node tools/pages.cjs --portable` to also create a self-contained `Lac-Lumiere-Demo.html`. The demo starts muted on a clear winter evening and uses simulated weather only. Press **H** to hide the controls, **Space** to pause or swipe sideways on narrow screens. Reduced-motion mode starts paused.
+
+Run `node tools/wallpaper.cjs` to stage a fresh local Wallpaper Engine folder with the license, credits and privacy notice. Only package the generated folder.

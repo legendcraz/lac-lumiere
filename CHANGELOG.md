@@ -1,5 +1,10 @@
 # Change log
 
+## 2.9.6 - Licensing and distribution
+
+- Added Lumenvale Studio Community License 1.0, credits, privacy and contribution guidelines.
+- Included notices in both demo formats and the standalone wallpaper package.
+
 ## 2.9.5 — Performance & Stability
 
 - Cache the far shore, viaduct, street lighting, garlands and roof snow. Rebuild cached layers when the viewport, camera or quality changes.
