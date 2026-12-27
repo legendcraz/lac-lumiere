@@ -83,11 +83,15 @@
      }else path(color,X-8,H,X+8,H,X+3*Math.sin(t*2+i),H+17);
    }
  }
- function stall(x,y,id,t,s){
+ function stall(x,y,id,t,s,base=0){
    const spring=id===3,summer=id===4;
    const paint=spring?'#427966':summer?'#366786':red;
    at(x,y,1,()=>{
-     oval(0,0,76,8,'#26163055');
+     oval(0,base,76,8,'#26163055');
+     if(base){
+       rect(-66,0,132,base,'#392332');
+       rect(-68,0,136,2,'#ac7052');
+     }
      rect(-63,-88,126,87,ink);
      rect(-58,-80,116,48,grad(-80,-32,'#903e30','#ffcf78'));
      for(let i=-2;i<=2;i++){
@@ -154,12 +158,15 @@
    const {id,market,remaining,newYear,year}=s.calendar;
    if(!id)return;
    c.save();
-   garland(106,465,470,id,t);garland(465,817,416,id,t);
+   const [west,center]=town.draw.lamps;
+   garland(west,center,478,id,t);
+   for(const x of [center,790])oval(x,416,3,3,ink);
+   garland(center,790,416,id,t);
    if(market){
-     stall(1446,632,id,t,s);
-     if(id===6||id===7){
-       if(town.draw.L<-92)stall(-22,632,id,t,s);
-       else at(1321,626,.65,()=>stall(0,0,id,t,s));
+     stall(1464,632,id,t,s);
+     if((id===6||id===7)&&town.draw.L<=-64){
+       // Set the booth between the storefront (636) and the walking lane (651+).
+       at(15,648,.89,()=>stall(0,-7,id,t,s,7));
      }
    }
    if(id===1){
@@ -176,15 +183,15 @@
      for(const [x,z] of [[145,1],[176,.73],[332,1.14],[450,.9],[546,.8],[777,1],[1194,1.3],[1232,.88],[1445,1.15]])pumpkin(x,636,z,t);
    }
    if(id===4||id===8){
-     for(const x of [461,812,1344])for(let i=0;i<4;i++){
+     for(const x of town.draw.lamps.slice(1,4))for(let i=0;i<4;i++){
        const X=x+(i-1.5)*15+6*Math.sin(t+i),Y=436-15*(i%3)+4*Math.sin(t+i);
-       line('#fff0c480',1,x,500,X,Y);oval(X,Y,10,14,colors[i]);oval(X-4,Y-5,2,4,'#ffffffaa');
+       line('#fff0c480',1,x,478,X,Y);oval(X,Y,10,14,colors[i]);oval(X-4,Y-5,2,4,'#ffffffaa');
      }
      if(id===8){
        rect(533,599,33,14,'#ea8493');rect(531,597,37,5,cream);
        for(let i=0;i<3;i++){rect(539+i*10,586,3,11,colors[i]);oval(540+i*10,583+Math.sin(t*7),2,4,'#ffe845')}
-       c.textAlign='center';c.font='bold 16px Georgia';c.fillStyle=cream;
-       rect(561,470,170,35,ink);c.fillText('Happy birthday!',646,493,164);
+       c.textAlign='center';c.font='bold 16px Georgia';
+       rect(561,470,170,35,ink);c.fillStyle=cream;c.fillText('Happy birthday!',646,493,164);
      }
    }
    if(id===7){

@@ -29,6 +29,7 @@
    path('#893949',1712,396,1733,377,1754,396);rect(1732,369,2,11,ink);
    c.restore();
    for(let x=1628;x<1600-L;x+=216){
+     if(D.trees.some(([tx])=>tx>x-24&&tx<x+109))continue;
      rect(x,599,85,13,'#854b3d');rect(x-2,615,89,6,ink);
      for(const a of [6,74])rect(x+a,620,5,12,ink);
      if(winter)rect(x,595,85,5,snow);
@@ -53,7 +54,6 @@
      if(!winter)for(let j=0;j<6;j++)oval(x-14+rand(i*6+j)*28,y-16+rand(i+j)*14,3,3,
        s.season===3?'#ffbd50':j%2?'#ff9586':'#fff1c1');
    }
-   if(D.H+D.T>975)town.parkGround(s);
    if(D.H+D.T>1025)for(let x=Math.floor(L/385)*385+170;x<1600-L+100;x+=385){
      if(Math.abs(x-925)<282)continue;
      oval(x,1084,149,43,'#36304850');
@@ -67,7 +67,7 @@
          s.season===3?i%2?'#ffbf43':'#e96632':i%3?'#ea8294':'#fff3c2');
      }
    }
-   for(const x of [778,1072]){
+   if(!town.parkVisible())for(const x of [778,1072]){
      rect(x-6,902,12,52,ink);rect(x-12,948,24,7,ink);
      rect(x-14,880,28,27,ink);rect(x-10,884,20,19,cream);
      path(ink,x-19,880,x,865,x+19,880);

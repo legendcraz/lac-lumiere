@@ -1,7 +1,7 @@
 (()=>{
  // Independent environment buses feed the master. Music has its own output.
  const buses={},clips={};
- let nextLake=5,nextCafe=15,nextWings=0;
+ let nextLake=45+Math.random()*45,nextCafe=15,nextWings=0;
  function loadClips(){
    for(const [name,encoded] of Object.entries(town.foley)){
      const bytes=atob(encoded),b=ctx.createBuffer(1,bytes.length/2,24000);
@@ -17,8 +17,22 @@
    if(!audible()||!town.settings[group])return;
    const source=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner();
    source.buffer=clips[name];source.playbackRate.value=.95+Math.random()*.1;
-   pan.pan.value=position;gain.gain.value=level;
-   source.connect(gain).connect(pan).connect(buses[group]);source.start(ctx.currentTime);
+   pan.pan.value=position;
+   const now=ctx.currentTime;
+   if(name==='lake'){
+     // The shore is across the street. Soften the attack and distant ripples.
+     const filter=ctx.createBiquadFilter();
+     filter.type='lowpass';filter.frequency.value=1050;filter.Q.value=-3;
+     source.connect(filter).connect(gain);
+     const duration=source.buffer.duration/source.playbackRate.value;
+     gain.gain.setValueAtTime(0,now);
+     gain.gain.linearRampToValueAtTime(level,now+1.6);
+     gain.gain.setValueAtTime(level,now+duration-2);
+     gain.gain.linearRampToValueAtTime(0,now+duration);
+   }else{
+     gain.gain.value=level;source.connect(gain);
+   }
+   gain.connect(pan).connect(buses[group]);source.start(now);
  }
  town.wingBeat=t=>{
    if(t<nextWings)return;
@@ -26,9 +40,9 @@
  };
  function surroundings(s,t){
    if(t>=nextLake){
-     nextLake=t+23+Math.random()*32;
-     if(s.ice<.08&&s.rain<.35&&s.season!==4)
-       play('lake','naturelevel',.47,.046+.022*Math.min(1,s.wind));
+     nextLake=t+90+Math.random()*90;
+     if(s.ice<.08&&s.rain<.05&&s.season!==4&&s.dark>.65&&s.active<.3)
+       play('lake','naturelevel',.12,.003+.001*Math.min(1,s.wind));
    }
    if(t>=nextCafe){
      nextCafe=t+32+Math.random()*48;
@@ -94,16 +108,14 @@
    if(!town.settings.ambientlevel||ctx?.state!=='running')return;
    const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),pan=ctx.createStereoPanner();
    const now=ctx.currentTime;
-   src.buffer=buffer;pan.pan.value=position;
+   src.buffer=buffer;pan.pan.value=position*.35;
    filter.type='bandpass';filter.frequency.setValueAtTime(1750,now);
    filter.frequency.exponentialRampToValueAtTime(430,now+.36);
    gain.gain.setValueAtTime(0,now);
-   gain.gain.linearRampToValueAtTime(.052,now+.035);
+   gain.gain.linearRampToValueAtTime(.003,now+.055);
    gain.gain.exponentialRampToValueAtTime(.0001,now+.52);
    src.connect(filter).connect(gain).connect(pan).connect(buses.naturelevel);
    src.start(now,Math.random()*10);src.stop(now+.55);
-   note(now+.14,480,820,.1,.009,position);
-   note(now+.24,660,970,.08,.005,position);
  };
  town.thunder=()=>{
    if(!town.settings.ambientlevel||ctx?.state!=='running')return;

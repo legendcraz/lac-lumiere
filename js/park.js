@@ -23,26 +23,35 @@
      oval(x,y,1+rand(i+9)*2,1,'#633a4c24');
      if(i%11===1&&s.season===3)oval(x,y,4,2,i%2?'#b95e36':'#e39842');
    }
-   for(const x of [136,1360]){
-     rect(x-3,881,6,78,ink);rect(x-6,950,12,10,ink);
-     rect(x-11,879,22,22,ink);rect(x-8,882,16,15,'#ffdea4');
-     path(ink,x-15,879,x,866,x+15,879);
-     if(winter)line(snow,3,x-14,878,x,866,x+14,878);
-   }
    for(const x of benches){
-     oval(x,967,86,9,'#29203550');
-     for(const a of [-58,58]){
-       rect(x+a-3,920,6,47,ink);
-       rect(x+a-6,964,12,4,ink);
-       line(ink,4,x+a,945,x+a+7,961,x+a+7,967);
+     // The backrest faces the path. The seat flares towards the viewer.
+     oval(x,967,81,8,'#29203550');
+     for(const side of [-1,1]){
+       const rear=x+side*56,front=x+side*61;
+       rect(rear-3,918,6,44,ink);
+       rect(front-3,952,6,17,ink);
+       rect(front-6,967,12,3,ink);
+       line(ink,3,rear,961,front,955);
      }
-     for(const off of [0,9,18,30]){
-       rect(x-69,918+off,138,8,'#743e39');
-       rect(x-69,918+off,138,5,'#b76a48');
-       for(const a of [-58,58])oval(x+a,921+off,1.5,1.5,ink);
+     for(const y of [917,926,935]){
+       rect(x-66,y,132,8,'#693535');
+       rect(x-66,y,132,6,'#a75942');
+       rect(x-66,y,132,1.5,'#dc9562');
+       for(const side of [-1,1])oval(x+side*56,y+3,1.5,1.5,ink);
      }
-     for(const a of [-64,64])line(ink,4,x+a,934,x+a,955,x+a+5,965);
-     if(winter)rect(x-69,915,138,5,snow);
+     if(winter)rect(x-66,914,132,5,snow);
+     path('#512d36',x-66,942,x+66,942,x+74,955,x-74,955);
+     for(let i=0;i<3;i++){
+       const w=66+i*2.5,y=942+i*4;
+       path('#e99e68',x-w,y,x+w,y,x+w+2.5,y+3,x-w-2.5,y+3);
+     }
+     rect(x-74,954,148,5,'#793e35');
+     rect(x-74,953,148,1.5,'#ffd397');
+     for(const side of [-1,1]){
+       const a=x+side*61,b=x+side*65;
+       line(ink,4,a,945,a,935,b,940,b,952);
+       line('#c98957',2,a,934,b,939);
+     }
    }
  };
  function fountain(s,t){
@@ -97,8 +106,24 @@
    c.save();
    if(s.light>.01)for(const x of [136,778,1072,1360]){
      c.globalAlpha=s.light;
-     if(x===136||x===1360)glow(x,891,81,'#ffc061b0');
+     glow(x,x===778||x===1072?887:890,81,'#ffc06194');
      at(x,960,1,()=>{c.scale(1,.32);glow(0,0,124,'#ffb55973')});
+   }
+   c.globalAlpha=1;
+   for(const x of [136,778,1072,1360]){
+     const wide=x===778||x===1072;
+     const lean=(x<918?-1:1)*12;
+     oval(x,960,20,4,'#291d3855');
+     path('#24193050',x-7,960,x+7,960,x+lean+6,967,x+lean-6,967);
+     oval(x,960,10,2.4,'#1c142d99');
+     at(x,960,wide?1.04:1,()=>{
+       rect(-3,-60,6,59,ink);rect(-7,-10,14,10,ink);
+       rect(-9,-3,18,3,ink);rect(-7,-10,14,1.5,'#b78356');
+       rect(-2,-59,1,49,'#946c54');
+       rect(-11,-81,22,22,ink);rect(-8,-78,16,15,s.light>.5?'#ffe9b7':'#ffdea4');
+       path(ink,-15,-81,0,-94,15,-81);
+       if(s.season===4)line(snow,3,-14,-82,0,-94,14,-82);
+     });
    }
    if(s.season<=2&&s.dark<.25&&s.rain<.08&&s.wind<1.25){
      c.globalAlpha=.92;

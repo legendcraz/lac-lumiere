@@ -23,7 +23,7 @@ town.ui={
    ]
   ],
   [
-   "fest",
+   "camera",
    [
     0,
     1,
@@ -31,7 +31,101 @@ town.ui={
    ]
   ],
   [
-   "traffic",
+   "birthmonth",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  [
+   "birthday",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  ],
+  [
+   "welcome",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "weather",
+   [
+    0,
+    7,
+    6,
+    8,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  [
+   "weathercity",
+   null
+  ],
+  [
+   "weatherinfo",
+   [
+    0,
+    2,
+    3,
+    1
+   ]
+  ],
+  [
+   "wind",
+   150
+  ],
+  [
+   "precip",
    150
   ],
   [
@@ -42,7 +136,85 @@ town.ui={
    "names",
    [
     0,
+    2,
+    3,
     1
+   ]
+  ],
+  [
+   "stories",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  [
+   "traffic",
+   150
+  ],
+  [
+   "railway",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  [
+   "holiday",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  ],
+  [
+   "fest",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "events",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  [
+   "constellations",
+   [
+    0,
+    1,
+    2
    ]
   ],
   [
@@ -113,173 +285,15 @@ town.ui={
    ]
   ],
   [
-   "weather",
+   "quality",
    [
     0,
     1,
-    2,
-    3,
-    4,
-    5,
-    6
+    2
    ]
-  ],
-  [
-   "weathercity",
-   null
-  ],
-  [
-   "weatherinfo",
-   [
-    0,
-    1
-   ]
-  ],
-  [
-   "wind",
-   150
-  ],
-  [
-   "precip",
-   150
   ],
   [
    "fps",
-   [
-    0,
-    1,
-    2
-   ]
-  ],
-  [
-   "events",
-   [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ]
-  ],
-  [
-   "holiday",
-   [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ]
-  ],
-  [
-   "birthmonth",
-   [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ]
-  ],
-  [
-   "birthday",
-   [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31
-   ]
-  ],
-  [
-   "camera",
-   [
-    0,
-    1,
-    2
-   ]
-  ],
-  [
-   "railway",
-   [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
-  ],
-  [
-   "stories",
-   [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-   ]
-  ],
-  [
-   "constellations",
-   [
-    0,
-    1,
-    2
-   ]
-  ],
-  [
-   "quality",
    [
     0,
     1,
@@ -306,14 +320,14 @@ town.ui={
   "user_traffic": "Traffic (%)",
   "user_people": "Pedestrians (%)",
   "user_ambientlevel": "Ambient volume (%)",
-  "user_weather": "Weather",
-  "user_weather_0": "Automatic",
+  "user_weather": "Weather source",
+  "user_weather_0": "Simulated",
   "user_weather_1": "Clear",
   "user_weather_2": "Cloudy",
   "user_weather_3": "Fog",
   "user_weather_4": "Rain",
   "user_weather_5": "Snow",
-  "user_weather_6": "City · Open-Meteo",
+  "user_weather_6": "Custom city",
   "user_wind": "Wind (%)",
   "user_precip": "Precipitation (%)",
   "user_fps": "Frame rate",
@@ -368,9 +382,9 @@ town.ui={
   "user_musicfreq_1": "Occasionally",
   "user_musicfreq_2": "Often",
   "user_musicfreq_3": "Continuous",
-  "user_names": "Resident names",
-  "user_names_0": "Hide",
-  "user_names_1": "Show",
+  "user_names": "Meet the residents",
+  "user_names_0": "Hidden",
+  "user_names_1": "Always",
   "user_holiday": "Calendar",
   "user_holiday_0": "By date",
   "user_holiday_1": "Valentine’s Day",
@@ -454,10 +468,10 @@ town.ui={
   "user_constellations_0": "Stars only",
   "user_constellations_1": "Show lines",
   "user_constellations_2": "Off",
-  "user_weathercity": "City",
+  "user_weathercity": "City (e.g. Paris, FR)",
   "user_weatherinfo": "Weather panel",
-  "user_weatherinfo_0": "Hide",
-  "user_weatherinfo_1": "Show",
+  "user_weatherinfo_0": "Hidden",
+  "user_weatherinfo_1": "Detailed",
   "user_weatherlevel": "Weather sounds (%)",
   "user_transportlevel": "Transport sounds (%)",
   "user_naturelevel": "Water and birds (%)",
@@ -465,6 +479,57 @@ town.ui={
   "user_quality": "Graphics quality",
   "user_quality_0": "Ultra · native",
   "user_quality_1": "Balanced · up to 1440p",
-  "user_quality_2": "Eco · up to 900p"
+  "user_quality_2": "Eco · up to 900p",
+  "user_welcome": "Welcome card",
+  "user_names_2": "On hover",
+  "user_names_3": "Intro + hover",
+  "user_welcome_0": "Off",
+  "user_welcome_1": "Once",
+  "user_welcome_2": "Replay",
+  "user_weatherinfo_2": "Live only",
+  "user_weatherinfo_3": "Compact",
+  "user_weather_7": "GeoJS (by IP)",
+  "user_weather_8": "Magog, Canada"
+ },
+ "groups": [
+  [
+   "Personalize",
+   "mode hour season camera birthmonth birthday welcome"
+  ],
+  [
+   "Weather",
+   "weather weathercity weatherinfo wind precip"
+  ],
+  [
+   "Town life",
+   "people names stories traffic railway"
+  ],
+  [
+   "Sky and calendar",
+   "holiday fest events constellations"
+  ],
+  [
+   "Sound and music",
+   "ambientlevel weatherlevel transportlevel naturelevel citylevel musiclevel musictheme musicfreq"
+  ],
+  [
+   "Performance",
+   "quality fps"
+  ]
+ ],
+ "depends": {
+  "hour": [
+   "mode",
+   2
+  ],
+  "weathercity": [
+   "weather",
+   6
+  ],
+  "birthday": [
+   "birthmonth",
+   0,
+   true
+  ]
  }
 };

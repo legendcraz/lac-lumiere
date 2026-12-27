@@ -40,10 +40,10 @@
   [[14],12,14,646,right,1102,19,'feed',31,'dry'],
   [[15],9,12,270,646,513,10,'flowers',25,''],
   [[16,17],18,21,right,646,845,15,'talk',30,''],
-  [[18],12,16,646,right,1434,22,'cup',30,'dry'],
+  [[18],12,16,646,right,1464,22,'cup',30,'dry'],
   [[19],19,22,right,646,1135,27,'guitar',28,'dry'],
   [[20],20,24,right,left,1344,12,'lamp',30,''],
-  [[20],0,5,left,right,465,9,'lamp',29,''],
+  [[20],0,5,left,right,483,9,'lamp',29,''],
   [[21],21,23.5,490,right,951,6,'sniff',33,'near'],
   [[22],8,11,right,646,1027,11,'phone',34,''],
   [[23],5,7.5,254,646,561,6,'baker',35,'']
@@ -161,6 +161,7 @@
  };
  town.nameTag=(p,y=p.y)=>{
    if(!town.settings.names||!p.name)return;
+   if(town.settings.names!==1){town.trackResident(p,y);return}
    c.save();c.globalAlpha=p.opacity??1;
    c.font='bold 14px "Segoe UI",sans-serif';c.textAlign='center';
    const name=p.name;

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#17243a">
 <title>Lac Lumière · A living lakeside town</title>
 <meta name="author" content="Lumenvale Studio">
-<meta name="description" content="Explore a animated lakeside town through four seasons. Change the light, watch the trains and listen to the streets.">
+<meta name="description" content="Explore an animated lakeside town through four seasons. Change the light, watch the trains and listen to the streets.">
 <link rel="icon" href="lake.svg">
 <link rel="stylesheet" href="page.css">
 </head>
@@ -42,7 +42,7 @@
   Support on Boosty
   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
  </a>
- <footer>Lumenvale Studio · v3.0.0</footer>
+ <footer>Lumenvale Studio · v3.0.2</footer>
  <details class="legal"><summary>License, credits and privacy</summary><pre>Lumenvale Studio Community License 1.0
 Lac Lumière
 
@@ -140,10 +140,16 @@ weather. Neither includes project analytics or requests GPS access.
 The scene uses the local clock and settings such as the optional birthday
 on your device. Wallpaper Engine manages its own settings and sync.
 
-## When you enable City weather
+The welcome card and introductions remember which residents you have met in local storage. Clearing wallpaper site data resets this history.
 
-Custom place names go to Open-Meteo for geocoding. The default location
-(Magog, Canada) has built-in coordinates. Forecast requests send coordinates.
+## Approximate location by IP
+
+Only **GeoJS (by IP)** contacts [GeoJS](https://www.geojs.io/). GeoJS sees the public IP of the request and estimates an area. The wallpaper sends approximate coordinates to Open-Meteo. It repeats this lookup when refreshing the forecast. This mode keeps location and weather in memory only. A VPN can shift the estimate.
+
+## Custom city and Magog
+
+Custom place names go to Open-Meteo for geocoding. The Magog preset
+(Canada) has built-in coordinates. Forecast requests send coordinates.
 Like any web service, the provider receives network information including
 your IP address. Use a town name, never a private address.
 See [Open-Meteo's terms and privacy information](https://open-meteo.com/en/terms).
@@ -151,7 +157,7 @@ See [Open-Meteo's terms and privacy information](https://open-meteo.com/en/terms
 The wallpaper normally refreshes weather every 15 minutes. It stores the
 last successful result, city, place and time in local storage. It stops
 using readings after one hour. This does not erase the stored entry.
-Switch to simulated weather to stop future requests. Clearing site data
+Switch to Simulated weather to stop future requests. Clearing site data
 for the wallpaper removes the local cache.
 
 ## Other services
@@ -164,11 +170,11 @@ Boosty opens a separate service with its own privacy practices.</pre></details>
 <script>
 
 
-window.town={settings:{quality:1,mode:0,hour:17,season:0,fest:0,traffic:100,people:100,names:0,ambientlevel:32,weatherlevel:75,transportlevel:80,naturelevel:90,citylevel:85,musiclevel:16,musictheme:0,musicfreq:1,weather:0,weathercity:'Magog, CA',weatherinfo:1,wind:100,precip:100,fps:1,events:0,holiday:0,birthmonth:0,birthday:1,camera:1,railway:0,stories:0,constellations:0}};
+window.town={settings:{"quality":1,"mode":0,"hour":17,"season":0,"fest":0,"traffic":85,"people":100,"names":3,"ambientlevel":25,"weatherlevel":75,"transportlevel":70,"naturelevel":75,"citylevel":75,"musiclevel":12,"musictheme":0,"musicfreq":1,"weather":0,"weathercity":"","weatherinfo":2,"wind":100,"precip":100,"fps":1,"events":0,"holiday":0,"birthmonth":0,"birthday":0,"camera":1,"railway":0,"stories":0,"constellations":0,"welcome":1}};
 town.locale=()=> 'en';
 window.wallpaperPropertyListener={
  applyUserProperties(props){
-   town.engine=true;
+   town.engine=true;town.redraw=true;
    document.querySelector('aside').hidden=true;
    for(const k in town.settings) if(props[k]) town.settings[k]=k==='weathercity'?String(props[k].value??''):Number(props[k].value);
  },
@@ -177,9 +183,9 @@ window.wallpaperPropertyListener={
 
 town.engine=true;
 town.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-Object.assign(town.settings,{mode:2,hour:22,season:4,fest:1,holiday:9,weather:1,events:4,ambientlevel:0,musiclevel:0});
+Object.assign(town.settings,{mode:2,hour:22,season:4,fest:1,holiday:9,weather:1,welcome:0,names:2,weatherinfo:0,events:4,ambientlevel:0,musiclevel:0});
 (async()=>{
- for(const name of ['locale','timeSystem','renderer','sky','railway','district','park','illustration','buildings','life','lake','music','foley','audio','residents','vehicles','signals','locals','entities','stories','atmosphere','weather','liveWeather','events','calendar','main']){
+ for(const name of ['locale','timeSystem','renderer','sky','railway','district','park','illustration','buildings','life','lake','music','foley','audio','residents','vehicles','signals','locals','entities','stories','atmosphere','weather','liveWeather','events','calendar','discover','main']){
    const src='./js/'+name+'.js';
    if(location.protocol!=='file:') await import(src);
    else await new Promise((ok,fail)=>{
