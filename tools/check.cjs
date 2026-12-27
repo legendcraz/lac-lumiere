@@ -5,7 +5,20 @@ const read = path => fs.readFileSync(path, 'utf8');
 const project = JSON.parse(read('project.json'));
 const { properties, localization } = project.general;
 const html = read(project.file);
-assert.ok(fs.statSync(project.preview).size > 0);
+assert.equal(project.preview, 'preview.gif');
+const gif = fs.readFileSync(project.preview);
+assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+assert.equal(gif.readUInt16LE(6), gif.readUInt16LE(8));
+assert.ok(gif.readUInt16LE(6) > 0 && gif.readUInt16LE(6) <= 256);
+assert.ok(gif.length < 1000000 && gif.at(-1) === 0x3b);
+const effects = {town:{}};
+vm.runInNewContext(read('js/foley.js'), effects);
+assert.deepEqual(Object.keys(effects.town.foley).sort(), ['cafe', 'lake', 'wings']);
+for (const [key, seconds] of Object.entries({cafe:3, lake:7, wings:3})) {
+  const pcm = Buffer.from(effects.town.foley[key], 'base64');
+  assert.equal(pcm.length, seconds * 24000 * 2);
+  assert.ok(pcm.some(byte => byte !== 0), key);
+}
 assert.ok(fs.existsSync('style.css'));
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(inline);

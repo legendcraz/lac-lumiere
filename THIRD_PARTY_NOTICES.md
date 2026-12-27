@@ -18,5 +18,5 @@ restrict reuse of the underlying data.
 
 The scene is drawn in code. The music is synthesized at runtime in
 `js/music.js`. The environmental sound samples embedded in `js/foley.js`
-include AI-generated effects. No exclusive rights in generated material
+are AI-generated effects for the cafe, lake and wing beats, converted to mono at 24 kHz. No exclusive rights in generated material
 are asserted by this notice. System fonts are referenced by name only.

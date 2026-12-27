@@ -1,5 +1,11 @@
 # Change log
 
+## 2.9.9 - Final release preparation
+
+- Use the animated square preview and full Workshop title.
+- Check GIF dimensions, file size and embedded audio before packaging.
+- Keep the static preview available as an alternative in the source tree.
+
 ## 2.9.8 - Release candidate
 
 - Added offline weather, cache expiry and release packaging checks.
