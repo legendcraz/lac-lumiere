@@ -42,7 +42,7 @@
  };
  const ink='#39344a',wood='#72494a',cream='#ffdfaa',snow='#e5edf5';
  const houses=[[-250,295,334,0],[45,244,276,1],[289,205,359,2],[494,310,396,3]];
- draw.trees=[[847,641,.84],[997,627,.63],[1383,630,.87],[1546,644,1.22],[12,648,1.1],[-344,637,1.15],[-539,632,.8],[1831,637,.95],[2050,642,1.24]];
+ draw.trees=[[847,641,.84],[997,627,.63],[1383,630,.87],[1546,644,1.22],[-183,648,1.1],[-344,637,1.15],[-539,632,.8],[1831,637,.95],[2050,642,1.24]];
  let windows=[],strings=[],winter;
  const ridges=[];
  function terrain(){
@@ -217,13 +217,9 @@
    if(winter)for(let y of [685,726,748,789])rect(L,y,W,13,'#dbe1ee18');
    for(let h of houses)building(...h,s.fest);
    cafe();town.district(s);
-   for(let x of [1060,1430]){
+   for(let x of (s.calendar.market?[1060]:[1060,1430])){
      rect(x-51,589,102,19,wood);rect(x-52,611,104,7,ink);
      for(let a of [-40,40])rect(x+a,616,5,14,ink);
-   }
-   for(let x of [106,465,817,1344,1582]){
-     rect(x-3,513,6,143,ink);rect(x-7,635,14,22,ink);rect(x-13,492,26,31,ink);
-     path(ink,x-19,493,x,478,x+19,493);rect(x-9,496,18,22,cream);
    }
  }
  function bulb(x,y,i){
@@ -235,7 +231,7 @@
    sky(s,t);
    c.save();c.translate(0,-68);town.distance(s,t);c.restore();
    town.lake(s,t);
-   const facade=[s.season,s.fest,s.cafeOpen,...town.businessHours(s.h)].join('-');
+   const facade=[s.season,s.fest,s.calendar.market,s.cafeOpen,...town.businessHours(s.h)].join('-');
    if(key!==facade){
      key=facade;c=layer.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,layer.width,layer.height);
      c.setTransform(out.getTransform());solid(s);town.detail(s);town.storefronts(s);c=out;
@@ -244,6 +240,10 @@
    town.snowLayer(s,houses);
    town.cats(t,winter,s.dark);
    town.grove(t,s.wind);
+   for(let x of [106,465,817,1344,1582]){
+     rect(x-3,513,6,143,ink);rect(x-7,635,14,22,ink);rect(x-13,492,26,31,ink);
+     path(ink,x-19,493,x,478,x+19,493);rect(x-9,496,18,22,cream);
+   }
    at(1021,648,1,()=>{
      rect(-2,-64,4,64,ink);rect(-14,-91,28,30,ink);
      rect(-12,-89,24,26,'#337081');rect(-8,-85,16,15,cream);

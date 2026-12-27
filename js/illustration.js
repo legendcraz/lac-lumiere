@@ -79,7 +79,10 @@
          path(['#11323d','#16434a','#215354'][i%3],0,Y-60,dx-9,dy-9,dx,dy+5,dx+8,dy-7);
          for(let k=0;k<6;k++)oval(dx+rand(j+k)*8-4,dy-6-rand(i*k+j)*9,5,3,winter&&k>2?'#b8cce1':'#397368');
        }
-       if(fest&&i%3===0)for(let j=-w+9;j<w;j+=14)bulbs.push([x+j*z,y+(Y-9-j*j*.002)*z]);
+       if(fest&&i%3===0&&w>9){
+         const n=Math.floor((w-3)/7);
+         for(let j=-n*7;j<=n*7;j+=14)bulbs.push([x+j*z,y+(Y-9-j*j*.002)*z]);
+       }
      }
    });
  }
@@ -151,7 +154,7 @@
    }
    for(let y of [667,810])for(let x=L;x<1600-L;x+=45)rect(x,y,2,8,'#51415799');
    for(let [x,y,z] of D.trees)pool(x,y,99*z,14,'#291c3c94');
-   for(let x of [1060,1430])pool(x,628,89,13,'#2318348f');
+   for(let x of (s.calendar.market?[1060]:[1060,1430]))pool(x,628,89,13,'#2318348f');
    pool(1252,600,121,22,'#1c1e39ad');fir(s.fest);
    if(s.fest)for(let [x,y,z] of D.trees)for(let i=-5;i<=5;i++)bulbs.push([x+i*13*z,y-(144+i*i*.9)*z]);
    // Roof antenna and sagging utility lines.

@@ -1,6 +1,9 @@
 # Change log
 
-## 3.0.1 - Lake ambience
+## 3.0.1 - Visual & Audio Polish
+
+- Keep street lamps in front of shop windows and space festive lights evenly below the star.
+- Clear the market stalls of trees, doorways and benches. Show the second stall only when it fits.
 
 - Reserve the lake recording for quiet nights, soften high frequencies and space out repeats.
 - Reduce the volume and stereo spread of fish splashes.

@@ -156,10 +156,9 @@
    c.save();
    garland(106,465,470,id,t);garland(465,817,416,id,t);
    if(market){
-     stall(1446,632,id,t,s);
-     if(id===6||id===7){
-       if(town.draw.L<-92)stall(-22,632,id,t,s);
-       else at(1321,626,.65,()=>stall(0,0,id,t,s));
+     stall(1464,632,id,t,s);
+     if((id===6||id===7)&&town.draw.L<=-64){
+       at(10,632,.8,()=>stall(0,0,id,t,s));
      }
    }
    if(id===1){
