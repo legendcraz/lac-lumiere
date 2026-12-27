@@ -1,0 +1,14 @@
+body{margin:0;background:#23314c;overflow:hidden}
+canvas{width:100vw;height:100vh;display:block}
+aside{box-sizing:border-box;position:fixed;top:16px;right:16px;width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:20px;background:#152139f5;color:#f8f2df;border:1px solid #ffffff30;border-radius:16px;box-shadow:0 12px 40px #10172a66;font:14px "Segoe UI",sans-serif;scrollbar-width:thin;color-scheme:dark}
+strong{font:600 22px Georgia;color:#ffdc9c}
+button,select,input[type=text]{box-sizing:border-box;background:#304361;color:inherit;border:1px solid #ffffff18;padding:6px;border-radius:6px;font:inherit;min-width:0}
+button{float:right;cursor:pointer}
+details{margin-top:14px;border-top:1px solid #ffffff24}
+summary{padding-top:12px;cursor:pointer;color:#afdadc;font-weight:600}
+label{display:flex;align-items:center;gap:8px;margin-top:12px;justify-content:space-between}
+input,select{margin-left:auto;width:54%;max-width:54%}
+input[type=range]{width:38%;accent-color:#ffc781}
+output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #ffc781;outline-offset:2px}
+@media(max-width:420px){aside{padding:12px}label{flex-wrap:wrap}select,input[type=text]{width:100%;max-width:100%}}

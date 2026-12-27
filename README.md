@@ -1,0 +1,40 @@
+# Lac Lumière
+
+A living lakeside town for Wallpaper Engine and desktop browsers.
+
+![Winter evening with a Christmas market, snow and an aurora over the lake](docs/winter.jpg)
+
+Watch the first train cross the viaduct, follow a resident to the bookshop, or wait for the lake to freeze. The town follows your clock and calendar. Switch to a four-minute day to see the shops close and the streetlights come on.
+
+| Spring | Summer | Autumn |
+| --- | --- | --- |
+| ![Blossoms and a rainbow](docs/spring.jpg) | ![Hot air balloons above the lake](docs/summer.jpg) | ![Rain on the promenade](docs/autumn.jpg) |
+
+## Run locally
+
+**Browser** — Open `index.html` in a desktop browser. Press **H** for settings and **Esc** to hide them. Click the scene to enable audio. Browser settings reset on reload.
+
+**Wallpaper Engine** — Place the project folder under `wallpaper_engine/projects/myprojects/`. Open the existing `project.json` in the editor and apply the wallpaper. Use the wallpaper properties to adjust the scene.
+
+The wallpaper runs directly from the files. No build step or API key is required.
+
+## Explore the town
+
+- Enable resident names to meet the 24 regulars. Try **Stories → A new book** to follow a visit to the bookshop.
+- Pick a season and fixed hour or let the town follow the system clock. Set a holiday to preview its decorations.
+- Adjust music, weather, transport, nature and city sounds independently.
+- Start with **Balanced at 30 FPS**. Ultra renders at native resolution. Balanced caps rendering at 2560 × 1440. Eco reduces ripples and particles, removes film grain and caps rendering at 1600 × 900. For battery power, try Eco at 15 FPS.
+
+## Weather and privacy
+
+Automatic weather runs offline. **City · Open-Meteo** is optional. Its default location is Magog, Quebec, Canada. To disambiguate a place, enter a two-letter country code after the name, e.g. `Paris, FR`.
+
+City mode sends custom place names to the Open-Meteo geocoder and coordinates to the forecast service. Magog has built-in coordinates. The wallpaper requests a forecast every 15 minutes. It stores the most recent successful result, location and timestamp in local storage and can reuse it for up to an hour. If no usable result is available, the scene uses simulated weather.
+
+Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geocoding data by [GeoNames](https://www.geonames.org/).
+
+## Development
+
+The HTML entry point loads the JavaScript modules in order. Start with `js/main.js` for the frame loop, `js/renderer.js` for scene composition, and `js/locale.js` and `project.json` for settings. Run `node tools/check.cjs` from the repository root to verify the project with Node.js.
+
+See the [change log](CHANGELOG.md) for recent work. When reporting visual issues, include the season, hour, weather, camera and graphics profile so the scene can be reproduced.

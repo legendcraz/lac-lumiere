@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lac Lumière</title><link rel="stylesheet" href="style.css">
+<canvas aria-label="Town by a mountain lake"></canvas>
+<aside hidden><strong>Lac Lumière</strong><button>Hide · H</button></aside>
+<script>
+window.town={settings:{quality:1,mode:0,hour:17,season:0,fest:0,traffic:100,people:100,names:0,ambientlevel:32,weatherlevel:75,transportlevel:80,naturelevel:90,citylevel:85,musiclevel:16,musictheme:0,musicfreq:1,weather:0,weathercity:'Magog, CA',weatherinfo:1,wind:100,precip:100,fps:1,events:0,holiday:0,birthmonth:0,birthday:1,camera:1,railway:0,stories:0,constellations:0}};
+town.locale=()=> 'en';
+window.wallpaperPropertyListener={
+ applyUserProperties(props){
+   town.engine=true;
+   document.querySelector('aside').hidden=true;
+   for(const k in town.settings) if(props[k]) town.settings[k]=k==='weathercity'?String(props[k].value??''):Number(props[k].value);
+ },
+ setPaused(state){town.paused=state;town.audioPause?.()}
+};
+(async()=>{
+ for(const name of ['locale','timeSystem','renderer','sky','railway','district','park','illustration','buildings','life','lake','music','foley','audio','residents','vehicles','signals','locals','entities','stories','atmosphere','weather','liveWeather','events','calendar','main']){
+   const src='./js/'+name+'.js';
+   if(location.protocol!=='file:') await import(src);
+   else await new Promise((ok,fail)=>{
+     const script=Object.assign(document.createElement('script'),{src,onload:ok,onerror:fail});
+     document.head.append(script);
+   });
+ }
+})();
+</script></html>
