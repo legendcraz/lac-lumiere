@@ -30,6 +30,13 @@ async function step(ms) {
 }
 (async () => {
   town.localWeather(false);
+  const scene={snow:1,wind:.5};
+  town.settings.weatherinfo=0;
+  town.weatherBadge(scene);
+  assert.deepEqual(labels, []);
+  town.settings.weatherinfo=1;
+  town.weatherBadge(scene);
+  assert.deepEqual(labels, ['Snow','Simulated weather  ·  Light wind']);
   await step(0);
   assert.equal(calls, 0);
   assert.ok(await step(1300));

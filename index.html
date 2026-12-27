@@ -8,7 +8,7 @@ window.town={settings:{quality:1,mode:0,hour:17,season:0,fest:0,traffic:100,peop
 town.locale=()=> 'en';
 window.wallpaperPropertyListener={
  applyUserProperties(props){
-   town.engine=true;
+   town.engine=true;town.redraw=true;
    document.querySelector('aside').hidden=true;
    for(const k in town.settings) if(props[k]) town.settings[k]=k==='weathercity'?String(props[k].value??''):Number(props[k].value);
  },

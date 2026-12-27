@@ -85,17 +85,28 @@
 
 
  town.weatherBadge=s=>{
-   if(key===null||!town.settings.weatherinfo)return;
+   if(!town.settings.weatherinfo)return;
    const {c,T,L}=town.draw;
    const info=s.live;
-   const tr=str=>str;
-   const title=info?place.name+'   '+(info.temp>0?'+':'')+info.temp+' °C   '+tr(info.description):tr(status);
-   const detail=info?info.speed+(' m/s  ·  ')+(stale?('Cached  ·  '):'')+info.clock+'  ·  Open-Meteo':('Auto weather')+'  ·  Open-Meteo';
+   let title,detail;
+   if(info){
+     title=place.name+'   '+(info.temp>0?'+':'')+info.temp+' °C   '+info.description;
+     detail=info.speed+' m/s  ·  '+(stale?'Cached  ·  ':'')+info.clock+'  ·  Open-Meteo';
+   }else if(key!==null){
+     title=status;
+     detail='Auto weather  ·  Open-Meteo';
+   }else{
+     title=s.event?.kind===7&&s.rain>.1?'Thunderstorm':s.snow>.1?'Snow':s.rain>.1?'Rain':s.fog>.5?'Fog':s.cloud>.75?'Overcast':s.cloud>.25?'Cloudy':'Clear';
+     const wind=s.wind<.15?'Calm':s.wind<.8?'Light wind':s.wind<1.4?'Breezy':'Strong wind';
+     detail='Simulated weather  ·  '+wind;
+   }
    c.save();c.textAlign='left';c.textBaseline='middle';
    c.font='600 16px Segoe UI, sans-serif';
-   const width=Math.min(410,Math.max(238,c.measureText(title).width+32)),x=1600-L-width-26,y=T+24;
+   const heading=c.measureText(title).width;
+   c.font="13px Segoe UI, sans-serif";
+   const width=Math.min(410,Math.max(238,heading+32,c.measureText(detail).width+32)),x=1600-L-width-26,y=T+24;
    c.fillStyle='#19233cc9';c.beginPath();c.roundRect(x,y,width,58,11);c.fill();
-   c.fillStyle='#fff4d8';c.fillText(title,x+15,y+18,width-30);
+   c.font='600 16px Segoe UI, sans-serif';c.fillStyle='#fff4d8';c.fillText(title,x+15,y+18,width-30);
    c.font='13px Segoe UI, sans-serif';c.fillStyle='#d5e5f4';c.fillText(detail,x+15,y+40,width-30);c.restore();
  };
 })();
