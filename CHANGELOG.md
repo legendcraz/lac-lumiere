@@ -1,5 +1,10 @@
 # Change log
 
+## 3.0.1 - Lake ambience
+
+- Reserve the lake recording for quiet nights, soften high frequencies and space out repeats.
+- Reduce the volume and stereo spread of fish splashes.
+
 ## 3.0.0 - Public release
 
 - Explore four seasons, 24 residents, seasonal music and a calendar of local events.

@@ -18,7 +18,7 @@ A free animated wallpaper for Wallpaper Engine and desktop browsers. Follow your
 
 ## Run locally
 
-**Version 3.0.0** · [Download the source ZIP](https://github.com/legendcraz/lac-lumiere/archive/refs/heads/main.zip) and extract it before opening the project.
+**Version 3.0.1** · [Download the source ZIP](https://github.com/legendcraz/lac-lumiere/archive/refs/heads/main.zip) and extract it before opening the project.
 
 **Browser** — Open `index.html` in a desktop browser. Press **H** for settings and **Esc** to hide them. Click the scene to enable audio. Browser settings reset on reload.
 
