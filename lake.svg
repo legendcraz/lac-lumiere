@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="800" viewBox="0 0 1000 800"><g transform="translate(500 420) scale(4)" fill="#FFCF82">
+<path d="M0 -94 C3 -69 7 -65 26 -61 C7 -58 4 -54 0 -29 C-4 -54 -7 -58 -26 -61 C-7 -65 -3 -69 0 -94Z"/>
+<path id="ridge" d="M-112 26 L-47 -50 L0 7 L47 -50 L112 26 L94 26 L47 -28 L0 28 L-47 -28 L-94 26Z"/>
+<path d="M-83 26 L-47 -15 L-57 8 L-41 4 L-19 26 L-51 16 Z M83 26 L47 -15 L57 8 L41 4 L19 26 L51 16 Z"/>
+<path d="M-98 38 Q0 32 98 38 Q0 52 -98 38 M-67 57 Q0 50 67 57 Q0 70 -67 57 M-33 74 Q0 68 33 74 Q0 86 -33 74"/>
+</g></svg>

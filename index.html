@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17243a">
+<title>Lac Lumière · A living lakeside town</title>
+<meta name="author" content="Lumenvale Studio">
+<meta name="description" content="Explore a animated lakeside town through four seasons. Change the light, watch the trains and listen to the streets.">
+<link rel="icon" href="lake.svg">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div id="view"><canvas aria-label="Animated lakeside town with a railway, cafés and a park"></canvas></div>
+<div id="shade"></div>
+<header>
+ <h1><img src="lake.svg" alt="">Lac Lumière</h1>
+ <nav aria-label="Demo">
+  <button id="about">About</button>
+  <button id="sound" aria-label="Sound" aria-pressed="false"></button>
+  <button id="expand" aria-label="Enter fullscreen"></button>
+ </nav>
+</header>
+<main aria-label="Scene controls">
+ <section id="seasons" aria-label="Season"></section>
+ <div class="time"><label for="hour"><span id="clock"></span><output id="value" for="hour"></output></label>
+ <input id="hour" type="range" min="0" max="23" value="22" aria-label="Hour of day"></div>
+ <label class="weather"><span id="sky"></span><span id="forecast"></span><span id="down"></span>
+ <select id="weather" aria-label="Weather"><option value="1">Clear</option><option value="2">Cloudy</option><option value="3">Fog</option><option value="4">Rain</option><option value="5">Snow</option></select></label>
+ <button id="pause" aria-label="Pause scene"></button>
+</main>
+<button id="hide" aria-label="Hide controls"></button>
+<dialog id="info" aria-labelledby="heading">
+ <button id="close" aria-label="Close"></button>
+ <img src="lake.svg" alt="">
+ <h2 id="heading">Lac Lumière</h2>
+ <p>Four seasons. Twenty-four lives. One little town. Follow the train across the viaduct, watch the café open at seven, or look for skaters when the lake freezes.</p>
+ <p>Choose a season, slide the clock or change the weather. Try a clear winter night at 22:00 for the northern lights.</p>
+ <p class="hint">Press H to hide controls and Space to pause. On a narrow screen, swipe across the town to look around.</p>
+ <a class="support" href="https://boosty.to/lumenvalestudio" target="_blank" rel="noopener noreferrer">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-2 7 5.5-.5 11 5l1 1 1-1c5.5-5.5 13 2 7.5 7.5Z"/></svg>
+  Support on Boosty
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+ </a>
+ <footer>Lumenvale Studio · v3.0.0</footer>
+ <details class="legal"><summary>License, credits and privacy</summary><pre>Lumenvale Studio Community License 1.0
+Lac Lumière
+
+1. Scope
+
+The licensor is the rights holder releasing this project under the name
+Lumenvale Studio. Each contributor licenses only the rights they control.
+This license covers the project code, demo, documentation, original artwork,
+music and sound included with this release to the extent those rights are
+held by the licensors. Third-party material remains under its own terms.
+See THIRD_PARTY_NOTICES.md. No ownership of ideas, techniques, facts or
+public domain material is claimed.
+
+2. Permissions
+
+Subject to these terms, you receive a worldwide, royalty-free, non-exclusive,
+non-transferable license to:
+
+* Download, run and back up the project for personal use, including as your
+  desktop wallpaper. Study the source and privately modify it for personal,
+  non-commercial use.
+* Make forks and submit changes to the official project for review through
+  the hosting platform. Keep the license, credits and notices intact and
+  identify your changes. This permission covers sharing patches for review.
+* Share screenshots, reviews, tutorials, videos and streams showing the town,
+  including monetized content. Credit "Lac Lumière by Lumenvale Studio" in
+  the content or description and link to an official project page when
+  practical. Indicate material modifications. This permission covers sound
+  accompanying the scene, subject to third-party rights.
+
+3. Limits
+
+Except as permitted above, by applicable law or under separate rights,
+you need prior written permission from the relevant rights holders to:
+
+* Publish, redistribute, sublicense, sell or rent copies or adaptations,
+  including Workshop reuploads, public ports, repackaged demos and renamed
+  copies incorporating protected project material.
+* Reuse the code or assets in commercial products or services.
+* Distribute extracted artwork, music, sound effects or recordings intended
+  as substitutes for the wallpaper or its soundtrack.
+
+Keep copyright and attribution notices in permitted copies. You may name
+the project and studio for identification or credit. No right is granted
+to use their names or logos as your branding or imply endorsement.
+
+4. Separate rights
+
+Nothing here restricts rights independently granted under applicable law,
+third-party licenses, or platform agreements, including GitHub hosting and
+forking and Steam Workshop distribution and subscriber rights. No rights
+are granted to unrelated third parties by those examples. All rights not
+expressly granted are reserved.
+
+5. Duration and disclaimer
+
+Permissions continue for the term of the licensed rights while you comply.
+If you breach these terms, permissions under this license end automatically.
+Stop the unauthorized use. Rights under other licenses are unaffected.
+
+To the extent permitted by law, the project is provided as is, without
+warranties of any kind. The licensors disclaim liability for damages arising
+from use of the project to the extent allowed by applicable law.
+
+For additional permissions, contact Lumenvale Studio through the official
+project page. Include the intended use and the files or version involved.
+
+# Credits and third-party notices
+
+## Optional city weather
+
+[Open-Meteo](https://open-meteo.com/) provides weather data under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+Lac Lumière converts current conditions to scene effects, labels and rounded
+values. These are artistic interpretations. The provider does not endorse
+this project. The [API terms](https://open-meteo.com/en/terms) apply separately.
+
+Location searches use the [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api)
+with geographic data from [GeoNames](https://www.geonames.org/), used under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The town uses
+selected place names and coordinates. The community license does not
+restrict reuse of the underlying data.
+
+## Sound and visuals
+
+The scene is drawn in code. The music is synthesized at runtime in
+`js/music.js`. The environmental sound samples embedded in `js/foley.js`
+are AI-generated effects for the cafe, lake and wing beats, converted to mono at 24 kHz. No exclusive rights in generated material
+are asserted by this notice. System fonts are referenced by name only.
+
+# Privacy
+
+The wallpaper starts with simulated weather. The demo only simulates
+weather. Neither includes project analytics or requests GPS access.
+The scene uses the local clock and settings such as the optional birthday
+on your device. Wallpaper Engine manages its own settings and sync.
+
+## When you enable City weather
+
+Custom place names go to Open-Meteo for geocoding. The default location
+(Magog, Canada) has built-in coordinates. Forecast requests send coordinates.
+Like any web service, the provider receives network information including
+your IP address. Use a town name, never a private address.
+See [Open-Meteo's terms and privacy information](https://open-meteo.com/en/terms).
+
+The wallpaper normally refreshes weather every 15 minutes. It stores the
+last successful result, city, place and time in local storage. It stops
+using readings after one hour. This does not erase the stored entry.
+Switch to simulated weather to stop future requests. Clearing site data
+for the wallpaper removes the local cache.
+
+## Other services
+
+A web host can log page requests. Following an external link such as
+Boosty opens a separate service with its own privacy practices.</pre></details>
+</dialog>
+<div id="loading" role="status">Opening the town…</div>
+<noscript>Enable JavaScript to explore Lac Lumière.</noscript>
+<script>
+
+
+window.town={settings:{quality:1,mode:0,hour:17,season:0,fest:0,traffic:100,people:100,names:0,ambientlevel:32,weatherlevel:75,transportlevel:80,naturelevel:90,citylevel:85,musiclevel:16,musictheme:0,musicfreq:1,weather:0,weathercity:'Magog, CA',weatherinfo:1,wind:100,precip:100,fps:1,events:0,holiday:0,birthmonth:0,birthday:1,camera:1,railway:0,stories:0,constellations:0}};
+town.locale=()=> 'en';
+window.wallpaperPropertyListener={
+ applyUserProperties(props){
+   town.engine=true;
+   document.querySelector('aside').hidden=true;
+   for(const k in town.settings) if(props[k]) town.settings[k]=k==='weathercity'?String(props[k].value??''):Number(props[k].value);
+ },
+ setPaused(state){town.paused=state;town.audioPause?.()}
+};
+
+town.engine=true;
+town.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+Object.assign(town.settings,{mode:2,hour:22,season:4,fest:1,holiday:9,weather:1,events:4,ambientlevel:0,musiclevel:0});
+(async()=>{
+ for(const name of ['locale','timeSystem','renderer','sky','railway','district','park','illustration','buildings','life','lake','music','foley','audio','residents','vehicles','signals','locals','entities','stories','atmosphere','weather','liveWeather','events','calendar','main']){
+   const src='./js/'+name+'.js';
+   if(location.protocol!=='file:') await import(src);
+   else await new Promise((ok,fail)=>{
+     const script=Object.assign(document.createElement('script'),{src,onload:ok,onerror:fail});
+     document.head.append(script);
+   });
+ }
+})().then(()=>{
+ const page=document.createElement('script');page.src='./page.js';
+ page.onerror=()=>{document.getElementById('loading').textContent='The controls could not load. Please reload.'};
+ document.body.append(page);
+}).catch(error=>{document.getElementById('loading').textContent='The town could not load. Please reload.';console.error(error)});
+
+</script>
+</body></html>
