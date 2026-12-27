@@ -2,6 +2,7 @@
 
 ## 3.0.2 - Discover Lac Lumière
 
+- Set waterfront trees clear of market stalls and benches. Keep branches consistent across seasons and move lights with the breeze.
 - Meet residents on hover or through occasional introductions. Replay the welcome card from settings.
 - Choose offline weather, a city, Magog or an approximate IP location. Select a compact or detailed panel.
 - Group settings by activity and reduce initial traffic and sound levels.

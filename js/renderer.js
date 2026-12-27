@@ -13,7 +13,7 @@
    if(!c.globalAlpha)return;
    const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#ffb35a00');rect(x-r,y-r,2*r,2*r,g)}
  function at(x,y,s,fn){c.save();c.translate(x,y);c.scale(s,s);fn();c.restore()}
- const draw=town.draw={lamps:[134,483,817,1344,1582],rect,oval,path,line,rand,grad,glow,at,get c(){return c},get L(){return L},get H(){return H},get T(){return T}};
+ const draw=town.draw={lamps:[134,483,817,1344,1603],rect,oval,path,line,rand,grad,glow,at,get c(){return c},get L(){return L},get H(){return H},get T(){return T}};
  // Small world-space layers share the main drawing helpers. Never retain old variants.
  const strips=new Map();
  draw.cached=(id,variant,x,y,w,h,paint)=>{
@@ -42,7 +42,7 @@
  };
  const ink='#39344a',wood='#72494a',cream='#ffdfaa',snow='#e5edf5';
  const houses=[[-250,295,334,0],[45,244,276,1],[289,205,359,2],[494,310,396,3]];
- draw.trees=[[847,641,.84],[997,627,.63],[1383,630,.87],[1546,644,1.22],[-183,648,1.1],[-344,637,1.15],[-539,632,.8],[1831,637,.95],[2050,642,1.24]];
+ draw.trees=[[868,612,.86],[997,612,.63],[1378,612,.83],[1564,610,1.14],[-183,648,1.1],[-344,637,1.15],[-539,632,.8],[1831,637,.95],[2050,642,1.24]];
  let windows=[],strings=[],winter;
  const ridges=[];
  function terrain(){
@@ -217,7 +217,7 @@
    if(winter)for(let y of [685,726,748,789])rect(L,y,W,13,'#dbe1ee18');
    for(let h of houses)building(...h,s.fest);
    cafe();town.district(s);
-   for(let x of (s.calendar.market?[1060]:[1060,1430])){
+   for(let x of (s.calendar.market?[1060]:[1060,1464])){
      rect(x-51,589,102,19,wood);rect(x-52,611,104,7,ink);
      for(let a of [-40,40])rect(x+a,616,5,14,ink);
    }

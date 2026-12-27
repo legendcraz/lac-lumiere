@@ -118,7 +118,7 @@
  const places=[
    {x:1054,y:627,acts:['read','cup','rest','phone'],due:1},
    {x:1306,y:630,acts:['photo','phone','view','cup'],due:6},
-   {x:1434,y:627,acts:['rest','read','cup','phone'],due:15}
+   {x:1464,y:627,acts:['rest','read','cup','phone'],due:15}
  ];
  function visit(place,s,t,density,actors){
    if(!density){place.p=null;place.due=t+2;return}
@@ -342,7 +342,7 @@
      });
    }
    for(const place of places){
-     const busy=(s.calendar?.market&&place.x===1434)||[...occupied].some(x=>Math.abs(x-place.x)<32);
+     const busy=(s.calendar?.market&&place.x===1464)||[...occupied].some(x=>Math.abs(x-place.x)<32);
      if(busy&&place.p&&place.p.stage!=='leave'){
        place.p.onward=place.p.d;place.p.stage='leave';place.p.pose='walk';
      }

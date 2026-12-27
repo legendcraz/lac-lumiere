@@ -41,7 +41,9 @@
    const s=Math.min(3,D.c.getTransform().a*z),a=document.createElement('canvas');
    a.width=Math.ceil(340*s);a.height=Math.ceil(350*s);
    const p=a.getContext('2d');p.scale(s,s);p.translate(170,340);p.lineCap='round';
-   let seed=x,random=()=>rand(++seed);
+   // Keep the same branch skeleton when foliage changes with the season.
+   let seed=x,leafSeed=x+4000;
+   const random=()=>rand(++seed),leaf=()=>rand(++leafSeed);
    const palette=[[],['#996079','#d98896','#ffb9b1','#ffdfd3'],['#17414b','#276453','#579155','#a2bb69'],['#923946','#ca5339','#f68e33','#ffd476']][season];
    function branch(X,Y,len,angle,w,depth){
      const u=X+len*Math.sin(angle),v=Y-len*Math.cos(angle);
@@ -52,20 +54,34 @@
        for(let j=-1;j<=1;j++)branch(u,v,len*(.56+.18*random()),angle*.71+j*(.34+random()*.54)+random()*.5-.25,w*.59,depth-1);
      }else{
        for(let i=0;i<(winter?4:27);i++){
-         const dx=random()*34-17,dy=random()*34-17;
-         p.fillStyle=winter?(i===0?'#8896b8':ice):palette[Math.max(0,Math.min(3,Math.floor((-dy+17)/14+random()+(-v-160)/95)))];
-         p.beginPath();p.ellipse(u+dx*(winter?.38:1),v+dy*(winter?.18:1),winter?random()*6:3+random()*11,winter?random()*3:2+random()*6,random()-.5,0,7);p.fill();
+         const dx=leaf()*34-17,dy=leaf()*34-17;
+         p.fillStyle=winter?(i===0?'#8896b8':ice):palette[Math.max(0,Math.min(3,Math.floor((-dy+17)/14+leaf()+(-v-160)/95)))];
+         p.beginPath();p.ellipse(u+dx*(winter?.38:1),v+dy*(winter?.18:1),winter?leaf()*6:3+leaf()*11,winter?leaf()*3:2+leaf()*6,leaf()-.5,0,7);p.fill();
        }
      }
    }
    branch(0,0,78,-.05,15,5);
    branch(-3,-74,57,.22,6,4);
+   // Flared roots meet a flat ground line instead of a round stroke cap.
+   p.clearRect(-12,0,24,10);
+   p.fillStyle='#38283d';p.beginPath();p.moveTo(-7,-23);
+   p.quadraticCurveTo(-7,-5,-16,0);p.lineTo(15,0);
+   p.quadraticCurveTo(6,-6,6,-23);p.fill();
+   p.fillStyle='#805849';p.beginPath();p.moveTo(-4,-21);
+   p.lineTo(-8,-1);p.lineTo(-3,-3);p.fill();
    return a;
  }
+ const sway=(x,t,wind)=>wind*(.019+.013*Math.sin(t*1.35+x*.016)+.006*Math.sin(t*2.7+x));
  town.grove=(t,wind)=>{
    for(let [i,[x,y,z]] of D.trees.entries())if(groves[i])at(x,y,z,()=>{
-     const c=D.c;c.transform(1,0,-wind*(.019+.013*Math.sin(t*1.35+x*.016)+.006*Math.sin(t*2.7+x)),1,0,0);
+     const c=D.c;
+     oval(x<1252?-6:5,1,29,5,'#25203950');
+     oval(0,0,17,3,'#20192eca');
+     c.transform(1,0,-sway(x,t,wind),1,0,0);
      c.drawImage(groves[i],-170,-340,340,350);
+     if(winter){
+       oval(-12,0,7,2,ice);oval(10,1,6,1.6,ice);
+     }
    });
  };
  function fir(fest){
@@ -154,9 +170,8 @@
    }
    for(let y of [667,810])for(let x=L;x<1600-L;x+=45)rect(x,y,2,8,'#51415799');
    for(let [x,y,z] of D.trees)pool(x,y,99*z,14,'#291c3c94');
-   for(let x of (s.calendar.market?[1060]:[1060,1430]))pool(x,628,89,13,'#2318348f');
+   for(let x of (s.calendar.market?[1060]:[1060,1464]))pool(x,628,89,13,'#2318348f');
    pool(1252,600,121,22,'#1c1e39ad');fir(s.fest);
-   if(s.fest)for(let [x,y,z] of D.trees)for(let i=-5;i<=5;i++)bulbs.push([x+i*13*z,y-(144+i*i*.9)*z]);
    // Roof antenna and sagging utility lines.
    for(let [x,y] of [[177,214],[371,296],[590,334]]){
      line(dusk,2,x,y,x,y-65);
@@ -191,6 +206,16 @@
    const c=D.c;
    bulbs.forEach(([x,y],i)=>{c.globalAlpha=.83+.17*Math.sin(i+t*1.6);bulb(x,y,i)});
    if(s.fest){
+     for(const [x,y,z] of D.trees){
+       if(x+90*z<D.L||x-90*z>1600-D.L)continue;
+       const tilt=sway(x,t,s.wind);
+       for(let j=-5;j<=5;j++){
+         const h=(144+j*j*.9)*z;
+         c.globalAlpha=.83+.17*Math.sin(j+t*1.6);
+         bulb(x+j*13*z+tilt*h,y-h,j+5);
+       }
+     }
+     c.globalAlpha=1;
      glow(1252,277,55,'#ffbf5399');
      for(let i=0;i<5;i++)at(1252,277,1,()=>{c.rotate(i*1.257);path('#ffed9f',-6,0,0,-18,6,0)});
    }
@@ -198,7 +223,7 @@
    c.globalAlpha=s.light;
    D.cached('lampPools',s.cafeOpen,-30,470,1750,370,()=>{
      for(const x of D.lamps){
-       pool(x,630,88,154,'#ffad5247');pool(x,654,132,22,'#ffbd64a6');
+       pool(x,642,88,76,'#ffad523a');pool(x,654,132,22,'#ffbd64a6');
        pool(x,727,46,99,'#ffac5649');
        for(let i=0;i<70;i++)rect(x+rand(i)*62-36,678+rand(i+x)*117,rand(i+9)*18,1,'#ffcd883b');
      }
