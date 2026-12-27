@@ -1,5 +1,10 @@
 # Change log
 
+## 2.9.7 - Branding and presentation
+
+- Added a Lumenvale Studio cover, six in-engine scenes and a square wallpaper preview.
+- Updated the demo icon and About panel.
+
 ## 2.9.6 - Licensing and distribution
 
 - Added Lumenvale Studio Community License 1.0, credits, privacy and contribution guidelines.

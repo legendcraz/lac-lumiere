@@ -1,20 +1,26 @@
-# Lac Lumière
+![Lac Lumière by Lumenvale Studio](docs/cover.jpg)
 
-A living lakeside town for Wallpaper Engine and desktop browsers.
+# Lac Lumière — A Living Lakeside Town
 
-![Winter evening with a Christmas market, snow and an aurora over the lake](docs/winter.jpg)
+**Four seasons. Twenty-four lives. One little town.**
 
-Watch the first train cross the viaduct, follow a resident to the bookshop, or wait for the lake to freeze. The town follows your clock and calendar. Switch to a four-minute day to see the shops close and the streetlights come on.
+At seven, the café opens. A train crosses the viaduct on the far shore. By the time the streetlights come on, you might recognize someone waiting for the bus.
 
-| Spring | Summer | Autumn |
+A free animated wallpaper for Wallpaper Engine and desktop browsers. Follow your local clock and calendar or watch an entire day in four minutes.
+
+[Run locally](#run-locally) · [Live demo setup](#live-demo) · [Weather and privacy](#weather-and-privacy) · [Support Lumenvale Studio](#support-lumenvale-studio)
+
+| Spring morning | Summer balloons | Autumn rain |
 | --- | --- | --- |
-| ![Blossoms and a rainbow](docs/spring.jpg) | ![Hot air balloons above the lake](docs/summer.jpg) | ![Rain on the promenade](docs/autumn.jpg) |
+| ![A rainbow above the blossoms](docs/spring.jpg) | ![Balloons over the lake](docs/summer.jpg) | ![Rain on the promenade](docs/autumn.jpg) |
+| **Christmas market** | **Summer storm** | **Northern lights** |
+| ![Market stalls in the snow](docs/winter.jpg) | ![Lightning over the mountains](docs/storm.jpg) | ![Aurora over the frozen lake](docs/aurora.jpg) |
 
 ## Run locally
 
 **Browser** — Open `index.html` in a desktop browser. Press **H** for settings and **Esc** to hide them. Click the scene to enable audio. Browser settings reset on reload.
 
-**Wallpaper Engine** — Place the project folder under `wallpaper_engine/projects/myprojects/`. Open the existing `project.json` in the editor and apply the wallpaper. Use the wallpaper properties to adjust the scene.
+**Wallpaper Engine** — Run `node tools/wallpaper.cjs` and place the generated wallpaper folder under `wallpaper_engine/projects/myprojects/`. Open the existing `project.json` in the editor and apply the wallpaper. Use the wallpaper properties to adjust the scene.
 
 The wallpaper runs directly from the files. No build step or API key is required.
 

@@ -43,7 +43,13 @@ for (const [key, spec] of schema) {
 assert.equal(settings.weather, 0);
 assert.equal(settings.birthmonth, 0);
 for (const [, path] of read('README.md').matchAll(/\]\((?!https?:)([^)]+)\)/g)) {
-  assert.ok(fs.existsSync(path), path);
+  if (path.startsWith('#')) {
+    const anchors = [...read('README.md').matchAll(/^## (.+)$/gm)]
+      .map(([, heading]) => '#' + heading.trim().toLowerCase().replaceAll(' ', '-'));
+    assert.ok(anchors.includes(path), path);
+  } else {
+    assert.ok(fs.existsSync(path), path);
+  }
 }
 const supportUrl = 'https://boosty.to/lumenvalestudio';
 assert.equal(read('.github/FUNDING.yml').trim(), 'custom: ["' + supportUrl + '"]');
