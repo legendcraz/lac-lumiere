@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0 - Public release
+
+- Explore four seasons, 24 residents, seasonal music and a calendar of local events.
+- Run the wallpaper in Wallpaper Engine or try the interactive browser demo locally.
+- Weather simulation works offline. City weather is optional.
+
 ## 2.9.9 - Final release preparation
 
 - Use the animated square preview and full Workshop title.

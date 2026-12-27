@@ -18,6 +18,8 @@ A free animated wallpaper for Wallpaper Engine and desktop browsers. Follow your
 
 ## Run locally
 
+**Version 3.0.0** · [Download the source ZIP](https://github.com/legendcraz/lac-lumiere/archive/refs/heads/main.zip) and extract it before opening the project.
+
 **Browser** — Open `index.html` in a desktop browser. Press **H** for settings and **Esc** to hide them. Click the scene to enable audio. Browser settings reset on reload.
 
 **Wallpaper Engine** — Run `node tools/wallpaper.cjs` and place the generated wallpaper folder under `wallpaper_engine/projects/myprojects/`. Open the existing `project.json` in the editor and apply the wallpaper. Use the wallpaper properties to adjust the scene.
