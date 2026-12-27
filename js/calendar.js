@@ -83,11 +83,15 @@
      }else path(color,X-8,H,X+8,H,X+3*Math.sin(t*2+i),H+17);
    }
  }
- function stall(x,y,id,t,s){
+ function stall(x,y,id,t,s,base=0){
    const spring=id===3,summer=id===4;
    const paint=spring?'#427966':summer?'#366786':red;
    at(x,y,1,()=>{
-     oval(0,0,76,8,'#26163055');
+     oval(0,base,76,8,'#26163055');
+     if(base){
+       rect(-66,0,132,base,'#392332');
+       rect(-68,0,136,2,'#ac7052');
+     }
      rect(-63,-88,126,87,ink);
      rect(-58,-80,116,48,grad(-80,-32,'#903e30','#ffcf78'));
      for(let i=-2;i<=2;i++){
@@ -158,7 +162,8 @@
    if(market){
      stall(1464,632,id,t,s);
      if((id===6||id===7)&&town.draw.L<=-64){
-       at(10,632,.8,()=>stall(0,0,id,t,s));
+       // Set the booth between the storefront (636) and the walking lane (651+).
+       at(15,648,.89,()=>stall(0,-7,id,t,s,7));
      }
    }
    if(id===1){
