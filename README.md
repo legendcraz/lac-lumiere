@@ -33,6 +33,12 @@ City mode sends custom place names to the Open-Meteo geocoder and coordinates to
 
 Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geocoding data by [GeoNames](https://www.geonames.org/).
 
+## Support Lumenvale Studio
+
+If you enjoy watching the town come to life, you can leave a one-time tip to help fund future updates. Lac Lumière is free to use.
+
+[♡ Support on Boosty](https://boosty.to/lumenvalestudio)
+
 ## Development
 
 The HTML entry point loads the JavaScript modules in order. Start with `js/main.js` for the frame loop, `js/renderer.js` for scene composition, and `js/locale.js` and `project.json` for settings. Run `node tools/check.cjs` from the repository root to verify the project with Node.js.

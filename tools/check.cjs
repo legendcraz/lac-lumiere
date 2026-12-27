@@ -45,4 +45,8 @@ assert.equal(settings.birthmonth, 0);
 for (const [, path] of read('README.md').matchAll(/\]\((?!https?:)([^)]+)\)/g)) {
   assert.ok(fs.existsSync(path), path);
 }
+const supportUrl = 'https://boosty.to/lumenvalestudio';
+assert.equal(read('.github/FUNDING.yml').trim(), 'custom: ["' + supportUrl + '"]');
+assert.ok(read('README.md').includes('](' + supportUrl + ')'));
+assert.ok(read('pages/template.html').includes('href="' + supportUrl + '"'));
 console.log('Verified', order.length, 'scripts and', keys.length, 'settings.');
