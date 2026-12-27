@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.2 - Discover Lac Lumière
+
+- Meet residents on hover or through occasional introductions. Replay the welcome card from settings.
+- Choose offline weather, a city, Magog or an approximate IP location. Select a compact or detailed panel.
+- Group settings by activity and reduce initial traffic and sound levels.
+
 ## 3.0.1 - Visual & Audio Polish
 
 - Keep street lamps in front of shop windows and space festive lights evenly below the star.

@@ -4,7 +4,7 @@
 <canvas aria-label="Town by a mountain lake"></canvas>
 <aside hidden><strong>Lac Lumière</strong><button>Hide · H</button></aside>
 <script>
-window.town={settings:{quality:1,mode:0,hour:17,season:0,fest:0,traffic:100,people:100,names:0,ambientlevel:32,weatherlevel:75,transportlevel:80,naturelevel:90,citylevel:85,musiclevel:16,musictheme:0,musicfreq:1,weather:0,weathercity:'Magog, CA',weatherinfo:1,wind:100,precip:100,fps:1,events:0,holiday:0,birthmonth:0,birthday:1,camera:1,railway:0,stories:0,constellations:0}};
+window.town={settings:{"quality":1,"mode":0,"hour":17,"season":0,"fest":0,"traffic":85,"people":100,"names":3,"ambientlevel":25,"weatherlevel":75,"transportlevel":70,"naturelevel":75,"citylevel":75,"musiclevel":12,"musictheme":0,"musicfreq":1,"weather":0,"weathercity":"","weatherinfo":2,"wind":100,"precip":100,"fps":1,"events":0,"holiday":0,"birthmonth":0,"birthday":0,"camera":1,"railway":0,"stories":0,"constellations":0,"welcome":1}};
 town.locale=()=> 'en';
 window.wallpaperPropertyListener={
  applyUserProperties(props){
@@ -15,7 +15,7 @@ window.wallpaperPropertyListener={
  setPaused(state){town.paused=state;town.audioPause?.()}
 };
 (async()=>{
- for(const name of ['locale','timeSystem','renderer','sky','railway','district','park','illustration','buildings','life','lake','music','foley','audio','residents','vehicles','signals','locals','entities','stories','atmosphere','weather','liveWeather','events','calendar','main']){
+ for(const name of ['locale','timeSystem','renderer','sky','railway','district','park','illustration','buildings','life','lake','music','foley','audio','residents','vehicles','signals','locals','entities','stories','atmosphere','weather','liveWeather','events','calendar','discover','main']){
    const src='./js/'+name+'.js';
    if(location.protocol!=='file:') await import(src);
    else await new Promise((ok,fail)=>{

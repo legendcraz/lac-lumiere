@@ -7,7 +7,7 @@
  let current,mode=-1,season,next=0,drift=0,wet=0,values;
  town.climate=(s,t)=>{
    const cfg=town.settings,demo=town.demo?.(),override=cfg.stories===6&&cfg.people?4:demo?(demo[2]||1):cfg.weather;
-   const live=town.localWeather(override===6);
+   const live=town.localWeather([6,7,8].includes(override)?override:0);
    const manual=presets[override]?Number(override):0;
    s.live=live;
    const seasonChanged=season!==s.season;

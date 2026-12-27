@@ -18,7 +18,7 @@ A free animated wallpaper for Wallpaper Engine and desktop browsers. Follow your
 
 ## Run locally
 
-**Version 3.0.1** · [Download the source ZIP](https://github.com/legendcraz/lac-lumiere/archive/refs/heads/main.zip) and extract it before opening the project.
+**Version 3.0.2** · [Download the source ZIP](https://github.com/legendcraz/lac-lumiere/archive/refs/heads/main.zip) and extract it before opening the project.
 
 **Browser** — Open `index.html` in a desktop browser. Press **H** for settings and **Esc** to hide them. Click the scene to enable audio. Browser settings reset on reload.
 
@@ -28,16 +28,20 @@ The wallpaper runs directly from the files. No build step or API key is required
 
 ## Explore the town
 
-- Enable resident names to meet the 24 regulars. Try **Stories → A new book** to follow a visit to the bookshop.
+- Hover over a regular to see their name. **Meet the residents** introduces one of 24 locals at a time, with 10–20 minutes between introductions while the scene runs. Choose **Hidden**, **On hover** or **Always** to change this. Select **Replay on selection** to see the welcome card again. Try **Stories → A new book** to follow a visit to the bookshop.
 - Pick a season and fixed hour or let the town follow the system clock. Set a holiday to preview its decorations.
 - Adjust music, weather, transport, nature and city sounds independently.
 - Start with **Balanced at 30 FPS**. Ultra renders at native resolution. Balanced caps rendering at 2560 × 1440. Eco reduces ripples and particles, removes film grain and caps rendering at 1600 × 900. For battery power, try Eco at 15 FPS.
 
 ## Weather and privacy
 
-Automatic weather runs offline. **City · Open-Meteo** is optional. Its default location is Magog, Quebec, Canada. To disambiguate a place, enter a two-letter country code after the name, e.g. `Paris, FR`.
+**Simulated** runs offline. Under **Weather source**, choose one of the following options for live conditions.
 
-City mode sends custom place names to the Open-Meteo geocoder and coordinates to the forecast service. Magog has built-in coordinates. The wallpaper requests a forecast every 15 minutes. It stores the most recent successful result, location and timestamp in local storage and can reuse it for up to an hour. If no usable result is available, the scene uses simulated weather.
+- **Custom city** uses Open-Meteo. Enter a town and a two-letter country code such as `Paris, FR`. Check the returned region. Similar names can resolve to a different town.
+- **Magog, Canada** uses built-in coordinates and Open-Meteo.
+- **My area (IP via GeoJS)** estimates a location from your public IP using [GeoJS](https://www.geojs.io/). A VPN can change the result. Approximate coordinates go to Open-Meteo.
+
+The panel defaults to **Automatic** for live modes only. Choose **Compact** or **Detailed** for simulated conditions too. Switch back to **Simulated** to stop requests. The wallpaper refreshes every 15 minutes and falls back to simulation when no usable data remains. See [Privacy](PRIVACY.md).
 
 Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geocoding data by [GeoNames](https://www.geonames.org/).
 

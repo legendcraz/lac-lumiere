@@ -6,15 +6,13 @@
    document.documentElement.lang=lang;
    document.querySelector('canvas').ariaLabel='Town by a mountain lake';
    close.textContent='Hide · H';
-   const groups=[
-     ['Display', 'camera quality fps'],
-     ['Time and season','mode hour season fest'],
-     ['Weather','weather weathercity weatherinfo wind precip'],
-     ['Town','traffic people names stories railway'],
-     ['Sky and calendar','constellations events holiday birthmonth birthday'],
-     ['Sound','ambientlevel weatherlevel transportlevel naturelevel citylevel'],
-     ['Music','musiclevel musictheme musicfreq']
-   ];
+   const groups=town.ui.groups;
+   function visibility(){
+     for(const [key,[parent,value,neg]] of Object.entries(town.ui.depends)){
+       const row=panel.querySelector('[name='+key+']').parentElement;
+       row.style.display=(neg?s[parent]===value:s[parent]!==value)?'none':'';
+     }
+   }
    const expanded=[...panel.querySelectorAll('details')].map(el=>el.open);
    panel.querySelectorAll('details').forEach(el=>el.remove());
    const schema=Object.fromEntries(town.ui.schema);
@@ -37,7 +35,7 @@
      const display=()=>{if(!select&&options)output.value=input.value+(key==='hour'?':00':'%')};
      input.oninput=()=>{
        s[key]=input.type==='text'?input.value:+input.value;
-       display();
+       display();visibility();
        if(key==='hour'){s.mode=2;panel.querySelector('[name=mode]').value=2}
 
      };
@@ -46,6 +44,7 @@
      section.append(row);
     }
    });
+   visibility();
  }
  if(panel&&!town.engine)build();
  if(close)close.onclick=()=>panel.hidden=true;

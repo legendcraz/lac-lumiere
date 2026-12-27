@@ -161,6 +161,7 @@
  };
  town.nameTag=(p,y=p.y)=>{
    if(!town.settings.names||!p.name)return;
+   if(town.settings.names!==1){town.trackResident(p,y);return}
    c.save();c.globalAlpha=p.opacity??1;
    c.font='bold 14px "Segoe UI",sans-serif';c.textAlign='center';
    const name=p.name;

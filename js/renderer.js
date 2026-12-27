@@ -297,7 +297,7 @@
      line('#965444',1,x,496,x,518);line('#965444',1,x-9,503,x+9,503);
    }
    town.holidayStreet(s,t);
-   town.park(s,t);town.entities(s,t);town.seasonAir(s,t);town.weather(s,t);town.finish(s,t);town.weatherBadge(s);
+   town.park(s,t);town.entities(s,t);town.seasonAir(s,t);town.weather(s,t);town.finish(s,t);town.weatherBadge(s);town.discover(s,t);
  };
  function smoothWindow(i,s,t){
    const chance=.12+.84*s.active;

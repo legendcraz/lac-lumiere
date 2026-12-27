@@ -33,6 +33,7 @@ const read = f=>fs.readFileSync(f,'utf8');
 const stable = version.split('-')[0];
 if (release) assert.equal(read(path.join(src,'CHANGELOG.md')).match(/^## ([0-9.]+)/m)[1],stable);
 console.log(run('tools/check.cjs'), run('tools/weather-test.cjs'));
+if(fs.existsSync(path.join(src,'tools/discover-test.cjs')))console.log(run('tools/discover-test.cjs'));
 const wp = run('tools/wallpaper.cjs').split(/\r?\n/).pop();
 const dest = path.join(tmp,'wallpaper');
 fs.renameSync(wp,dest);

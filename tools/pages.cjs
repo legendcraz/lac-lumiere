@@ -18,7 +18,7 @@ const bootstrap=`
 ${setup}
 town.engine=true;
 town.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-Object.assign(town.settings,{mode:2,hour:22,season:4,fest:1,holiday:9,weather:1,events:4,ambientlevel:0,musiclevel:0});`;
+Object.assign(town.settings,{mode:2,hour:22,season:4,fest:1,holiday:9,weather:1,welcome:0,names:2,weatherinfo:0,events:4,ambientlevel:0,musiclevel:0});`;
 const engine=`<script>
 ${bootstrap}
 (async()=>{${load.replace('})();',`})().then(()=>{

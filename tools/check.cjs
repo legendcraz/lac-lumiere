@@ -54,6 +54,14 @@ for (const [key, spec] of schema) {
   }
 }
 assert.equal(settings.weather, 0);
+assert.equal(settings.weathercity, '');
+assert.equal(settings.birthday, 0);
+assert.equal(settings.names, 3);
+assert.equal(settings.weatherinfo, 2);
+assert.deepEqual(Array.from(context.town.ui.groups, g=>g[1]).join(' ').split(' ').sort(),keys);
+for(const [k,[parent,id,invert]] of Object.entries(context.town.ui.depends)){
+  assert.equal(properties[k].condition,parent+'.value '+(invert?'!=':'==')+' "'+id+'"');
+}
 assert.equal(settings.birthmonth, 0);
 for (const [, path] of read('README.md').matchAll(/\]\((?!https?:)([^)]+)\)/g)) {
   if (path.startsWith('#')) {

@@ -31,7 +31,8 @@
         "type": "slider",
         "min": 0,
         "max": 23,
-        "step": 1
+        "step": 1,
+        "condition": "mode.value == \"2\""
       },
       "season": {
         "text": "user_season",
@@ -61,403 +62,29 @@
           }
         ]
       },
-      "fest": {
-        "text": "user_fest",
-        "value": "0",
+      "camera": {
+        "text": "user_camera",
+        "value": "1",
         "order": 4,
         "type": "combo",
         "options": [
           {
-            "label": "user_fest_0",
+            "label": "user_camera_0",
             "value": "0"
           },
           {
-            "label": "user_fest_1",
+            "label": "user_camera_1",
             "value": "1"
           },
           {
-            "label": "user_fest_2",
+            "label": "user_camera_2",
             "value": "2"
-          }
-        ]
-      },
-      "traffic": {
-        "text": "user_traffic",
-        "value": 100,
-        "order": 5,
-        "type": "slider",
-        "min": 0,
-        "max": 150,
-        "step": 1
-      },
-      "people": {
-        "text": "user_people",
-        "value": 100,
-        "order": 6,
-        "type": "slider",
-        "min": 0,
-        "max": 150,
-        "step": 1
-      },
-      "ambientlevel": {
-        "text": "user_ambientlevel",
-        "value": 32,
-        "order": 8,
-        "type": "slider",
-        "min": 0,
-        "max": 100,
-        "step": 1
-      },
-      "weather": {
-        "text": "user_weather",
-        "order": 16,
-        "type": "combo",
-        "value": "0",
-        "options": [
-          {
-            "label": "user_weather_0",
-            "value": "0"
-          },
-          {
-            "label": "user_weather_1",
-            "value": "1"
-          },
-          {
-            "label": "user_weather_2",
-            "value": "2"
-          },
-          {
-            "label": "user_weather_3",
-            "value": "3"
-          },
-          {
-            "label": "user_weather_4",
-            "value": "4"
-          },
-          {
-            "label": "user_weather_5",
-            "value": "5"
-          },
-          {
-            "label": "user_weather_6",
-            "value": "6"
-          }
-        ]
-      },
-      "wind": {
-        "text": "user_wind",
-        "order": 19,
-        "type": "slider",
-        "value": 100,
-        "min": 0,
-        "max": 150,
-        "step": 1
-      },
-      "precip": {
-        "text": "user_precip",
-        "order": 20,
-        "type": "slider",
-        "value": 100,
-        "min": 0,
-        "max": 150,
-        "step": 1
-      },
-      "fps": {
-        "text": "user_fps",
-        "order": 21,
-        "type": "combo",
-        "value": "1",
-        "options": [
-          {
-            "label": "user_fps_0",
-            "value": "0"
-          },
-          {
-            "label": "user_fps_1",
-            "value": "1"
-          },
-          {
-            "label": "user_fps_2",
-            "value": "2"
-          }
-        ]
-      },
-      "events": {
-        "type": "combo",
-        "order": 22,
-        "text": "user_events",
-        "value": "0",
-        "options": [
-          {
-            "label": "user_events_0",
-            "value": "0"
-          },
-          {
-            "label": "user_events_1",
-            "value": "1"
-          },
-          {
-            "label": "user_events_2",
-            "value": "2"
-          },
-          {
-            "label": "user_events_3",
-            "value": "3"
-          },
-          {
-            "label": "user_events_4",
-            "value": "4"
-          },
-          {
-            "label": "user_events_5",
-            "value": "5"
-          },
-          {
-            "label": "user_events_6",
-            "value": "6"
-          },
-          {
-            "label": "user_events_7",
-            "value": "7"
-          },
-          {
-            "label": "user_events_8",
-            "value": "8"
-          },
-          {
-            "label": "user_events_9",
-            "value": "9"
-          },
-          {
-            "label": "user_events_10",
-            "value": "10"
-          }
-        ]
-      },
-      "musiclevel": {
-        "text": "user_musiclevel",
-        "order": 13,
-        "type": "slider",
-        "value": 16,
-        "min": 0,
-        "max": 100,
-        "step": 1
-      },
-      "musictheme": {
-        "text": "user_musictheme",
-        "order": 14,
-        "type": "combo",
-        "value": "0",
-        "options": [
-          {
-            "label": "user_musictheme_0",
-            "value": "0"
-          },
-          {
-            "label": "user_musictheme_3",
-            "value": "3"
-          },
-          {
-            "label": "user_musictheme_7",
-            "value": "7"
-          },
-          {
-            "label": "user_musictheme_8",
-            "value": "8"
-          },
-          {
-            "label": "user_musictheme_9",
-            "value": "9"
-          },
-          {
-            "label": "user_musictheme_10",
-            "value": "10"
-          },
-          {
-            "label": "user_musictheme_2",
-            "value": "2"
-          },
-          {
-            "label": "user_musictheme_11",
-            "value": "11"
-          },
-          {
-            "label": "user_musictheme_12",
-            "value": "12"
-          },
-          {
-            "label": "user_musictheme_13",
-            "value": "13"
-          },
-          {
-            "label": "user_musictheme_14",
-            "value": "14"
-          },
-          {
-            "label": "user_musictheme_4",
-            "value": "4"
-          },
-          {
-            "label": "user_musictheme_15",
-            "value": "15"
-          },
-          {
-            "label": "user_musictheme_16",
-            "value": "16"
-          },
-          {
-            "label": "user_musictheme_17",
-            "value": "17"
-          },
-          {
-            "label": "user_musictheme_18",
-            "value": "18"
-          },
-          {
-            "label": "user_musictheme_1",
-            "value": "1"
-          },
-          {
-            "label": "user_musictheme_19",
-            "value": "19"
-          },
-          {
-            "label": "user_musictheme_5",
-            "value": "5"
-          },
-          {
-            "label": "user_musictheme_20",
-            "value": "20"
-          },
-          {
-            "label": "user_musictheme_21",
-            "value": "21"
-          },
-          {
-            "label": "user_musictheme_6",
-            "value": "6"
-          },
-          {
-            "label": "user_musictheme_22",
-            "value": "22"
-          },
-          {
-            "label": "user_musictheme_23",
-            "value": "23"
-          },
-          {
-            "label": "user_musictheme_24",
-            "value": "24"
-          },
-          {
-            "label": "user_musictheme_25",
-            "value": "25"
-          },
-          {
-            "label": "user_musictheme_26",
-            "value": "26"
-          },
-          {
-            "label": "user_musictheme_27",
-            "value": "27"
-          },
-          {
-            "label": "user_musictheme_28",
-            "value": "28"
-          }
-        ]
-      },
-      "musicfreq": {
-        "type": "combo",
-        "text": "user_musicfreq",
-        "order": 15,
-        "value": "1",
-        "options": [
-          {
-            "label": "user_musicfreq_0",
-            "value": "0"
-          },
-          {
-            "label": "user_musicfreq_1",
-            "value": "1"
-          },
-          {
-            "label": "user_musicfreq_2",
-            "value": "2"
-          },
-          {
-            "label": "user_musicfreq_3",
-            "value": "3"
-          }
-        ]
-      },
-      "names": {
-        "type": "combo",
-        "order": 7,
-        "text": "user_names",
-        "value": "0",
-        "options": [
-          {
-            "label": "user_names_0",
-            "value": "0"
-          },
-          {
-            "label": "user_names_1",
-            "value": "1"
-          }
-        ]
-      },
-      "holiday": {
-        "type": "combo",
-        "order": 23,
-        "text": "user_holiday",
-        "value": "0",
-        "options": [
-          {
-            "label": "user_holiday_0",
-            "value": "0"
-          },
-          {
-            "label": "user_holiday_1",
-            "value": "1"
-          },
-          {
-            "label": "user_holiday_2",
-            "value": "2"
-          },
-          {
-            "label": "user_holiday_3",
-            "value": "3"
-          },
-          {
-            "label": "user_holiday_4",
-            "value": "4"
-          },
-          {
-            "label": "user_holiday_5",
-            "value": "5"
-          },
-          {
-            "label": "user_holiday_6",
-            "value": "6"
-          },
-          {
-            "label": "user_holiday_7",
-            "value": "7"
-          },
-          {
-            "label": "user_holiday_8",
-            "value": "8"
-          },
-          {
-            "label": "user_holiday_9",
-            "value": "9"
           }
         ]
       },
       "birthmonth": {
         "type": "combo",
-        "order": 24,
+        "order": 5,
         "text": "user_birthmonth",
         "value": "0",
         "options": [
@@ -517,9 +144,9 @@
       },
       "birthday": {
         "type": "combo",
-        "order": 25,
+        "order": 6,
         "text": "user_birthday",
-        "value": "1",
+        "value": "0",
         "options": [
           {
             "label": "user_birthday_0",
@@ -649,64 +276,159 @@
             "label": "user_birthday_31",
             "value": "31"
           }
-        ]
+        ],
+        "condition": "birthmonth.value != \"0\""
       },
-      "camera": {
-        "text": "user_camera",
-        "value": "1",
-        "order": 26,
+      "welcome": {
         "type": "combo",
+        "text": "user_welcome",
+        "value": "1",
         "options": [
           {
-            "label": "user_camera_0",
+            "label": "user_welcome_0",
             "value": "0"
           },
           {
-            "label": "user_camera_1",
+            "label": "user_welcome_1",
             "value": "1"
           },
           {
-            "label": "user_camera_2",
+            "label": "user_welcome_2",
             "value": "2"
           }
-        ]
+        ],
+        "order": 7
       },
-      "railway": {
-        "text": "user_railway",
+      "weather": {
+        "text": "user_weather",
+        "order": 8,
         "type": "combo",
-        "order": 27,
         "value": "0",
         "options": [
           {
-            "label": "user_railway_0",
+            "label": "user_weather_0",
             "value": "0"
           },
           {
-            "label": "user_railway_1",
+            "label": "user_weather_7",
+            "value": "7"
+          },
+          {
+            "label": "user_weather_6",
+            "value": "6"
+          },
+          {
+            "label": "user_weather_8",
+            "value": "8"
+          },
+          {
+            "label": "user_weather_1",
             "value": "1"
           },
           {
-            "label": "user_railway_2",
+            "label": "user_weather_2",
             "value": "2"
           },
           {
-            "label": "user_railway_3",
+            "label": "user_weather_3",
             "value": "3"
           },
           {
-            "label": "user_railway_4",
+            "label": "user_weather_4",
             "value": "4"
           },
           {
-            "label": "user_railway_5",
+            "label": "user_weather_5",
             "value": "5"
+          }
+        ]
+      },
+      "weathercity": {
+        "text": "user_weathercity",
+        "type": "textinput",
+        "order": 9,
+        "value": "",
+        "condition": "weather.value == \"6\""
+      },
+      "weatherinfo": {
+        "text": "user_weatherinfo",
+        "type": "combo",
+        "order": 10,
+        "value": "2",
+        "options": [
+          {
+            "label": "user_weatherinfo_0",
+            "value": "0"
+          },
+          {
+            "label": "user_weatherinfo_2",
+            "value": "2"
+          },
+          {
+            "label": "user_weatherinfo_3",
+            "value": "3"
+          },
+          {
+            "label": "user_weatherinfo_1",
+            "value": "1"
+          }
+        ]
+      },
+      "wind": {
+        "text": "user_wind",
+        "order": 11,
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 150,
+        "step": 1
+      },
+      "precip": {
+        "text": "user_precip",
+        "order": 12,
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 150,
+        "step": 1
+      },
+      "people": {
+        "text": "user_people",
+        "value": 100,
+        "order": 13,
+        "type": "slider",
+        "min": 0,
+        "max": 150,
+        "step": 1
+      },
+      "names": {
+        "type": "combo",
+        "order": 14,
+        "text": "user_names",
+        "value": "3",
+        "options": [
+          {
+            "label": "user_names_0",
+            "value": "0"
+          },
+          {
+            "label": "user_names_2",
+            "value": "2"
+          },
+          {
+            "label": "user_names_3",
+            "value": "3"
+          },
+          {
+            "label": "user_names_1",
+            "value": "1"
           }
         ]
       },
       "stories": {
         "text": "user_stories",
         "type": "combo",
-        "order": 28,
+        "order": 15,
         "value": "0",
         "options": [
           {
@@ -747,10 +469,171 @@
           }
         ]
       },
+      "traffic": {
+        "text": "user_traffic",
+        "value": 85,
+        "order": 16,
+        "type": "slider",
+        "min": 0,
+        "max": 150,
+        "step": 1
+      },
+      "railway": {
+        "text": "user_railway",
+        "type": "combo",
+        "order": 17,
+        "value": "0",
+        "options": [
+          {
+            "label": "user_railway_0",
+            "value": "0"
+          },
+          {
+            "label": "user_railway_1",
+            "value": "1"
+          },
+          {
+            "label": "user_railway_2",
+            "value": "2"
+          },
+          {
+            "label": "user_railway_3",
+            "value": "3"
+          },
+          {
+            "label": "user_railway_4",
+            "value": "4"
+          },
+          {
+            "label": "user_railway_5",
+            "value": "5"
+          }
+        ]
+      },
+      "holiday": {
+        "type": "combo",
+        "order": 18,
+        "text": "user_holiday",
+        "value": "0",
+        "options": [
+          {
+            "label": "user_holiday_0",
+            "value": "0"
+          },
+          {
+            "label": "user_holiday_1",
+            "value": "1"
+          },
+          {
+            "label": "user_holiday_2",
+            "value": "2"
+          },
+          {
+            "label": "user_holiday_3",
+            "value": "3"
+          },
+          {
+            "label": "user_holiday_4",
+            "value": "4"
+          },
+          {
+            "label": "user_holiday_5",
+            "value": "5"
+          },
+          {
+            "label": "user_holiday_6",
+            "value": "6"
+          },
+          {
+            "label": "user_holiday_7",
+            "value": "7"
+          },
+          {
+            "label": "user_holiday_8",
+            "value": "8"
+          },
+          {
+            "label": "user_holiday_9",
+            "value": "9"
+          }
+        ]
+      },
+      "fest": {
+        "text": "user_fest",
+        "value": "0",
+        "order": 19,
+        "type": "combo",
+        "options": [
+          {
+            "label": "user_fest_0",
+            "value": "0"
+          },
+          {
+            "label": "user_fest_1",
+            "value": "1"
+          },
+          {
+            "label": "user_fest_2",
+            "value": "2"
+          }
+        ]
+      },
+      "events": {
+        "type": "combo",
+        "order": 20,
+        "text": "user_events",
+        "value": "0",
+        "options": [
+          {
+            "label": "user_events_0",
+            "value": "0"
+          },
+          {
+            "label": "user_events_1",
+            "value": "1"
+          },
+          {
+            "label": "user_events_2",
+            "value": "2"
+          },
+          {
+            "label": "user_events_3",
+            "value": "3"
+          },
+          {
+            "label": "user_events_4",
+            "value": "4"
+          },
+          {
+            "label": "user_events_5",
+            "value": "5"
+          },
+          {
+            "label": "user_events_6",
+            "value": "6"
+          },
+          {
+            "label": "user_events_7",
+            "value": "7"
+          },
+          {
+            "label": "user_events_8",
+            "value": "8"
+          },
+          {
+            "label": "user_events_9",
+            "value": "9"
+          },
+          {
+            "label": "user_events_10",
+            "value": "10"
+          }
+        ]
+      },
       "constellations": {
         "text": "user_constellations",
         "type": "combo",
-        "order": 29,
+        "order": 21,
         "value": "0",
         "options": [
           {
@@ -767,32 +650,19 @@
           }
         ]
       },
-      "weathercity": {
-        "text": "user_weathercity",
-        "type": "textinput",
-        "order": 17,
-        "value": "Magog, CA"
-      },
-      "weatherinfo": {
-        "text": "user_weatherinfo",
-        "type": "combo",
-        "order": 18,
-        "value": "1",
-        "options": [
-          {
-            "label": "user_weatherinfo_0",
-            "value": "0"
-          },
-          {
-            "label": "user_weatherinfo_1",
-            "value": "1"
-          }
-        ]
+      "ambientlevel": {
+        "text": "user_ambientlevel",
+        "value": 25,
+        "order": 22,
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "step": 1
       },
       "weatherlevel": {
         "text": "user_weatherlevel",
         "value": 75,
-        "order": 9,
+        "order": 23,
         "type": "slider",
         "min": 0,
         "max": 100,
@@ -800,8 +670,8 @@
       },
       "transportlevel": {
         "text": "user_transportlevel",
-        "value": 80,
-        "order": 10,
+        "value": 70,
+        "order": 24,
         "type": "slider",
         "min": 0,
         "max": 100,
@@ -809,8 +679,8 @@
       },
       "naturelevel": {
         "text": "user_naturelevel",
-        "value": 90,
-        "order": 11,
+        "value": 75,
+        "order": 25,
         "type": "slider",
         "min": 0,
         "max": 100,
@@ -818,12 +688,169 @@
       },
       "citylevel": {
         "text": "user_citylevel",
-        "value": 85,
-        "order": 12,
+        "value": 75,
+        "order": 26,
         "type": "slider",
         "min": 0,
         "max": 100,
         "step": 1
+      },
+      "musiclevel": {
+        "text": "user_musiclevel",
+        "order": 27,
+        "type": "slider",
+        "value": 12,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "musictheme": {
+        "text": "user_musictheme",
+        "order": 28,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "user_musictheme_0",
+            "value": "0"
+          },
+          {
+            "label": "user_musictheme_3",
+            "value": "3"
+          },
+          {
+            "label": "user_musictheme_7",
+            "value": "7"
+          },
+          {
+            "label": "user_musictheme_8",
+            "value": "8"
+          },
+          {
+            "label": "user_musictheme_9",
+            "value": "9"
+          },
+          {
+            "label": "user_musictheme_10",
+            "value": "10"
+          },
+          {
+            "label": "user_musictheme_2",
+            "value": "2"
+          },
+          {
+            "label": "user_musictheme_11",
+            "value": "11"
+          },
+          {
+            "label": "user_musictheme_12",
+            "value": "12"
+          },
+          {
+            "label": "user_musictheme_13",
+            "value": "13"
+          },
+          {
+            "label": "user_musictheme_14",
+            "value": "14"
+          },
+          {
+            "label": "user_musictheme_4",
+            "value": "4"
+          },
+          {
+            "label": "user_musictheme_15",
+            "value": "15"
+          },
+          {
+            "label": "user_musictheme_16",
+            "value": "16"
+          },
+          {
+            "label": "user_musictheme_17",
+            "value": "17"
+          },
+          {
+            "label": "user_musictheme_18",
+            "value": "18"
+          },
+          {
+            "label": "user_musictheme_1",
+            "value": "1"
+          },
+          {
+            "label": "user_musictheme_19",
+            "value": "19"
+          },
+          {
+            "label": "user_musictheme_5",
+            "value": "5"
+          },
+          {
+            "label": "user_musictheme_20",
+            "value": "20"
+          },
+          {
+            "label": "user_musictheme_21",
+            "value": "21"
+          },
+          {
+            "label": "user_musictheme_6",
+            "value": "6"
+          },
+          {
+            "label": "user_musictheme_22",
+            "value": "22"
+          },
+          {
+            "label": "user_musictheme_23",
+            "value": "23"
+          },
+          {
+            "label": "user_musictheme_24",
+            "value": "24"
+          },
+          {
+            "label": "user_musictheme_25",
+            "value": "25"
+          },
+          {
+            "label": "user_musictheme_26",
+            "value": "26"
+          },
+          {
+            "label": "user_musictheme_27",
+            "value": "27"
+          },
+          {
+            "label": "user_musictheme_28",
+            "value": "28"
+          }
+        ]
+      },
+      "musicfreq": {
+        "type": "combo",
+        "text": "user_musicfreq",
+        "order": 29,
+        "value": "1",
+        "options": [
+          {
+            "label": "user_musicfreq_0",
+            "value": "0"
+          },
+          {
+            "label": "user_musicfreq_1",
+            "value": "1"
+          },
+          {
+            "label": "user_musicfreq_2",
+            "value": "2"
+          },
+          {
+            "label": "user_musicfreq_3",
+            "value": "3"
+          }
+        ]
       },
       "quality": {
         "text": "user_quality",
@@ -841,6 +868,26 @@
           },
           {
             "label": "user_quality_2",
+            "value": "2"
+          }
+        ]
+      },
+      "fps": {
+        "text": "user_fps",
+        "order": 31,
+        "type": "combo",
+        "value": "1",
+        "options": [
+          {
+            "label": "user_fps_0",
+            "value": "0"
+          },
+          {
+            "label": "user_fps_1",
+            "value": "1"
+          },
+          {
+            "label": "user_fps_2",
             "value": "2"
           }
         ]
@@ -866,14 +913,14 @@
         "user_traffic": "Traffic (%)",
         "user_people": "Pedestrians (%)",
         "user_ambientlevel": "Ambient volume (%)",
-        "user_weather": "Weather",
-        "user_weather_0": "Automatic",
+        "user_weather": "Weather source",
+        "user_weather_0": "Simulated",
         "user_weather_1": "Clear",
         "user_weather_2": "Cloudy",
         "user_weather_3": "Fog",
         "user_weather_4": "Rain",
         "user_weather_5": "Snow",
-        "user_weather_6": "City · Open-Meteo",
+        "user_weather_6": "Custom city (Open-Meteo)",
         "user_wind": "Wind (%)",
         "user_precip": "Precipitation (%)",
         "user_fps": "Frame rate",
@@ -928,9 +975,9 @@
         "user_musicfreq_1": "Occasionally",
         "user_musicfreq_2": "Often",
         "user_musicfreq_3": "Continuous",
-        "user_names": "Resident names",
-        "user_names_0": "Hide",
-        "user_names_1": "Show",
+        "user_names": "Meet the residents",
+        "user_names_0": "Hidden",
+        "user_names_1": "Always",
         "user_holiday": "Calendar",
         "user_holiday_0": "By date",
         "user_holiday_1": "Valentine’s Day",
@@ -1014,10 +1061,10 @@
         "user_constellations_0": "Stars only",
         "user_constellations_1": "Show lines",
         "user_constellations_2": "Off",
-        "user_weathercity": "City",
+        "user_weathercity": "City, country code (Paris, FR)",
         "user_weatherinfo": "Weather panel",
-        "user_weatherinfo_0": "Hide",
-        "user_weatherinfo_1": "Show",
+        "user_weatherinfo_0": "Hidden",
+        "user_weatherinfo_1": "Detailed",
         "user_weatherlevel": "Weather sounds (%)",
         "user_transportlevel": "Transport sounds (%)",
         "user_naturelevel": "Water and birds (%)",
@@ -1025,7 +1072,17 @@
         "user_quality": "Graphics quality",
         "user_quality_0": "Ultra · native",
         "user_quality_1": "Balanced · up to 1440p",
-        "user_quality_2": "Eco · up to 900p"
+        "user_quality_2": "Eco · up to 900p",
+        "user_welcome": "Welcome card",
+        "user_names_2": "On hover",
+        "user_names_3": "Introductions + hover",
+        "user_welcome_0": "Off",
+        "user_welcome_1": "Once",
+        "user_welcome_2": "Replay on selection",
+        "user_weatherinfo_2": "Automatic (live only)",
+        "user_weatherinfo_3": "Compact",
+        "user_weather_7": "My area (IP via GeoJS)",
+        "user_weather_8": "Magog, Canada (Open-Meteo)"
       }
     }
   },
