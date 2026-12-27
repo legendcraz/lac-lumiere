@@ -1,5 +1,10 @@
 # Change log
 
+## 2.9.8 - Release candidate
+
+- Added offline weather, cache expiry and release packaging checks.
+- Validate the staged wallpaper against the source before distribution.
+
 ## 2.9.7 - Branding and presentation
 
 - Added a Lumenvale Studio cover, six in-engine scenes and a square wallpaper preview.

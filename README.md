@@ -58,7 +58,7 @@ If you enjoy watching the town come to life, you can leave a one-time tip to hel
 
 ## Development
 
-The HTML entry point loads the JavaScript modules in order. Start with `js/main.js` for the frame loop, `js/renderer.js` for scene composition, and `js/locale.js` and `project.json` for settings. Run `node tools/check.cjs` from the repository root to verify the project with Node.js.
+The HTML entry point loads the JavaScript modules in order. Start with `js/main.js` for the frame loop, `js/renderer.js` for scene composition, and `js/locale.js` and `project.json` for settings. Run `node tools/check.cjs` and `node tools/weather-test.cjs` from the repository root to verify the project with Node.js.
 
 See the [change log](CHANGELOG.md) for recent work. When reporting visual issues, include the season, hour, weather, camera and graphics profile so the scene can be reproduced.
 

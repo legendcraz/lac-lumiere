@@ -4,9 +4,13 @@ process.chdir(path.join(__dirname, '..'));
 require('./check.cjs');
 const dir = fs.mkdtempSync(path.resolve('_wallpaper-'));
 fs.mkdirSync(path.join(dir, 'js'));
-for (const file of ['index.html', 'style.css', 'project.json', 'preview.jpg',
+const assert = require('node:assert/strict');
+const files = ['index.html', 'style.css', 'project.json', 'preview.jpg',
   'LICENSE', 'THIRD_PARTY_NOTICES.md', 'PRIVACY.md',
-  ...fs.readdirSync('js').map(name => 'js/' + name)]) {
-  fs.copyFileSync(file, path.join(dir, file));
+  ...fs.readdirSync('js').map(name => 'js/' + name)];
+for (const file of files) {
+  const target = path.join(dir, file);
+  fs.copyFileSync(file, target);
+  assert.ok(fs.readFileSync(file).equals(fs.readFileSync(target)), file);
 }
 console.log(dir);
