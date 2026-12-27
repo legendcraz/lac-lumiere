@@ -8,7 +8,7 @@ At seven, the café opens. A train crosses the viaduct on the far shore. By the 
 
 A free animated wallpaper for Wallpaper Engine and desktop browsers. Follow your local clock and calendar or watch an entire day in four minutes.
 
-[Run locally](#run-locally) · [Live demo setup](#live-demo) · [Weather and privacy](#weather-and-privacy) · [Support Lumenvale Studio](#support-lumenvale-studio)
+**[Explore the live town](https://legendcraz.github.io/lac-lumiere/)** · [Run locally](#run-locally) · [Live demo setup](#live-demo) · [Weather and privacy](#weather-and-privacy) · [Support Lumenvale Studio](#support-lumenvale-studio)
 
 | Spring morning | Summer balloons | Autumn rain |
 | --- | --- | --- |
@@ -66,7 +66,9 @@ See the [change log](CHANGELOG.md) for recent work. When reporting visual issues
 
 ## Live demo
 
-Run `node tools/pages.cjs` to build the static demo in `_site/`. Open `_site/index.html` to preview it locally. All assets use relative paths so the same directory works under a GitHub Pages project subpath. Only the contents of `_site/` belong in the site artifact. Building is local and does not deploy anything.
+[Open Lac Lumière in your browser](https://legendcraz.github.io/lac-lumiere/). Pick a season, move the clock or bring rain to the lake. Sound starts muted. On a phone, swipe sideways to explore.
+
+Run `node tools/pages.cjs` to build the static demo in `_site/`. Open `_site/index.html` to preview it locally. All assets use relative paths so the same directory works under a GitHub Pages project subpath. Only the contents of `_site/` belong in the site artifact. GitHub Pages serves the root of the `gh-pages` branch. Building locally or updating `main` does not publish changes.
 
 Use `node tools/pages.cjs --portable` to also create a self-contained `Lac-Lumiere-Demo.html`. The demo starts muted on a clear winter evening and uses simulated weather only. Press **H** to hide the controls, **Space** to pause or swipe sideways on narrow screens. Reduced-motion mode starts paused.
 
