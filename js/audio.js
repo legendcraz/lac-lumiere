@@ -73,6 +73,7 @@
    }
    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
  }
+ town.startAudio=start;
  town.audioPause=()=>{
    if(!ctx)return;
    if(town.paused||document.hidden)ctx.suspend().catch(()=>{});

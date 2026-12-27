@@ -38,3 +38,9 @@ Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://
 The HTML entry point loads the JavaScript modules in order. Start with `js/main.js` for the frame loop, `js/renderer.js` for scene composition, and `js/locale.js` and `project.json` for settings. Run `node tools/check.cjs` from the repository root to verify the project with Node.js.
 
 See the [change log](CHANGELOG.md) for recent work. When reporting visual issues, include the season, hour, weather, camera and graphics profile so the scene can be reproduced.
+
+## Live demo
+
+Run `node tools/pages.cjs` to build the static demo in `_site/`. Open `_site/index.html` to preview it locally. All assets use relative paths so the same directory works under a GitHub Pages project subpath. Only the contents of `_site/` belong in the site artifact. Building is local and does not deploy anything.
+
+Use `node tools/pages.cjs --portable` to also create a self-contained `Lac-Lumiere-Demo.html`. The demo starts muted on a clear winter evening and uses simulated weather only. Press **H** to hide the controls, **Space** to pause or swipe sideways on narrow screens. Reduced-motion mode starts paused.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17243a">
+<title>Lac Lumière · A living lakeside town</title>
+<meta name="description" content="Explore a hand-drawn lakeside town through four seasons. Change the light, watch the trains and listen to the streets.">
+<link rel="icon" href="lake.svg">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div id="view"><canvas aria-label="Animated lakeside town with a railway, cafés and a park"></canvas></div>
+<div id="shade"></div>
+<header>
+ <h1><img src="lake.svg" alt="">Lac Lumière</h1>
+ <nav aria-label="Demo">
+  <button id="about">About</button>
+  <button id="sound" aria-label="Sound" aria-pressed="false"></button>
+  <button id="expand" aria-label="Enter fullscreen"></button>
+ </nav>
+</header>
+<main aria-label="Scene controls">
+ <section id="seasons" aria-label="Season"></section>
+ <div class="time"><label for="hour"><span id="clock"></span><output id="value" for="hour"></output></label>
+ <input id="hour" type="range" min="0" max="23" value="22" aria-label="Hour of day"></div>
+ <label class="weather"><span id="sky"></span><span id="forecast"></span><span id="down"></span>
+ <select id="weather" aria-label="Weather"><option value="1">Clear</option><option value="2">Cloudy</option><option value="3">Fog</option><option value="4">Rain</option><option value="5">Snow</option></select></label>
+ <button id="pause" aria-label="Pause scene"></button>
+</main>
+<button id="hide" aria-label="Hide controls"></button>
+<dialog id="info" aria-labelledby="heading">
+ <button id="close" aria-label="Close"></button>
+ <img src="lake.svg" alt="">
+ <h2 id="heading">Lac Lumière</h2>
+ <p>A little town on a mountain lake. Follow the train across the viaduct, watch the café open at seven, or look for skaters when the lake freezes.</p>
+ <p>Choose a season, slide the clock or change the weather. Try a clear winter night at 22:00 for the northern lights.</p>
+ <p class="hint">Press H to hide controls and Space to pause. On a narrow screen, swipe across the town to look around.</p>
+ <footer>Live demo · v2.9.5</footer>
+</dialog>
+<div id="loading" role="status">Opening the town…</div>
+<noscript>Enable JavaScript to explore Lac Lumière.</noscript>
+<!-- engine -->
+</body></html>

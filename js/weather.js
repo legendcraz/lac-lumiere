@@ -19,7 +19,7 @@
      mode=manual;season=s.season;
    }
    const target=live?live.layers:presets[current];
-   if(!values||seasonChanged||demo&&changed)values=target.slice();
+   if(!values||seasonChanged||(demo||town.paused)&&changed)values=target.slice();
    const blend=1-Math.exp(-s.dt/(manual?1:6));
    values.forEach((v,i)=>values[i]=v+(target[i]-v)*blend);
    const [cloud,fog,rain,snow,wind]=values;

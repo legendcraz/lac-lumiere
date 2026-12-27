@@ -1,6 +1,6 @@
 (()=>{
  const panel=document.querySelector('aside'),s=town.settings;
- const close=panel.querySelector('button');
+ const close=panel?.querySelector('button');
  function build(){
    const lang=town.locale(),dict=town.ui[lang];
    document.documentElement.lang=lang;
@@ -47,9 +47,9 @@
     }
    });
  }
- if(!town.engine)build();
- close.onclick=()=>panel.hidden=true;
- addEventListener('keydown',e=>{
+ if(panel&&!town.engine)build();
+ if(close)close.onclick=()=>panel.hidden=true;
+ if(panel)addEventListener('keydown',e=>{
    if(e.key==='Escape')panel.hidden=true;
    if(e.code==='KeyH'&&!e.repeat&&!town.engine&&e.target.type!=='text'&&!e.ctrlKey&&!e.altKey)panel.hidden=!panel.hidden;
  });
@@ -58,17 +58,19 @@
  let last=0,t=0,due=0;
  function frame(now){
    requestAnimationFrame(frame);
-   if(town.paused||document.hidden){last=due=0;return}
+   if((town.paused&&!town.redraw)||document.hidden){last=due=0;return}
    const interval=1000/[15,30,60][s.fps];
    if(now+.5<due)return;
    due=(due && now-due<interval?due:now)+interval;
    let dt=last?Math.min(.12,(now-last)/1000):0;
-   last=now;t+=dt;
+   if(town.paused){dt=0;last=0}else last=now;
+   town.redraw=false;t+=dt;
    if(camera!==s.camera||quality!==s.quality){quality=s.quality;camera=s.camera;town.resize()}
    const state=town.time(dt);state.dt=dt;
    town.climate(state,t);
    town.events(state,t);
-   town.render(state,t);town.sound(state,t);
+   town.render(state,t);
+   if(!town.paused)town.sound(state,t);
  }
  requestAnimationFrame(frame);
 })();

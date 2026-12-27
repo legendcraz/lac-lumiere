@@ -33,8 +33,8 @@
  town.resize=()=>{
    strips.clear();
    const limit=[Infinity,1440,900][town.settings.quality]||Infinity;
-   const ratio=Math.min(devicePixelRatio,limit/innerHeight,limit*16/9/innerWidth);
-   canvas.width=Math.max(1,Math.round(innerWidth*ratio));canvas.height=Math.max(1,Math.round(innerHeight*ratio));
+   const ratio=Math.min(devicePixelRatio,limit/canvas.clientHeight,limit*16/9/canvas.clientWidth);
+   canvas.width=Math.max(1,Math.round(canvas.clientWidth*ratio));canvas.height=Math.max(1,Math.round(canvas.clientHeight*ratio));
    ridges.length=0;town.resetFinish?.();
    scale=Math.min(canvas.height/900,canvas.width/1190)*([1,.85,.75][town.settings.camera]||1);
    W=canvas.width/scale;H=canvas.height/scale;L=(1600-W)/2;T=(900-H)*(town.settings.camera ? .26 : .69);
