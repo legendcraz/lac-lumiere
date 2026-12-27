@@ -9,7 +9,7 @@ The welcome card and introductions remember which residents you have met in loca
 
 ## Approximate location by IP
 
-Only **My area (IP via GeoJS)** contacts [GeoJS](https://www.geojs.io/). GeoJS sees the public IP of the request and estimates an area. The wallpaper sends approximate coordinates to Open-Meteo. It repeats this lookup when refreshing the forecast. This mode keeps location and weather in memory only. A VPN can shift the estimate.
+Only **GeoJS (by IP)** contacts [GeoJS](https://www.geojs.io/). GeoJS sees the public IP of the request and estimates an area. The wallpaper sends approximate coordinates to Open-Meteo. It repeats this lookup when refreshing the forecast. This mode keeps location and weather in memory only. A VPN can shift the estimate.
 
 ## Custom city and Magog
 

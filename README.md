@@ -28,7 +28,7 @@ The wallpaper runs directly from the files. No build step or API key is required
 
 ## Explore the town
 
-- Hover over a regular to see their name. **Meet the residents** introduces one of 24 locals at a time, with 10–20 minutes between introductions while the scene runs. Choose **Hidden**, **On hover** or **Always** to change this. Select **Replay on selection** to see the welcome card again. Try **Stories → A new book** to follow a visit to the bookshop.
+- Hover over a regular to see their name. **Meet the residents** introduces one of 24 locals at a time, with 10–20 minutes between introductions while the scene runs. Choose **Hidden**, **On hover** or **Always** to change this. Select **Replay** to see the welcome card again. Try **Stories → A new book** to follow a visit to the bookshop.
 - Pick a season and fixed hour or let the town follow the system clock. Set a holiday to preview its decorations.
 - Adjust music, weather, transport, nature and city sounds independently.
 - Start with **Balanced at 30 FPS**. Ultra renders at native resolution. Balanced caps rendering at 2560 × 1440. Eco reduces ripples and particles, removes film grain and caps rendering at 1600 × 900. For battery power, try Eco at 15 FPS.
@@ -39,9 +39,9 @@ The wallpaper runs directly from the files. No build step or API key is required
 
 - **Custom city** uses Open-Meteo. Enter a town and a two-letter country code such as `Paris, FR`. Check the returned region. Similar names can resolve to a different town.
 - **Magog, Canada** uses built-in coordinates and Open-Meteo.
-- **My area (IP via GeoJS)** estimates a location from your public IP using [GeoJS](https://www.geojs.io/). A VPN can change the result. Approximate coordinates go to Open-Meteo.
+- **GeoJS (by IP)** estimates a location from your public IP using [GeoJS](https://www.geojs.io/). A VPN can change the result. Approximate coordinates go to Open-Meteo.
 
-The panel defaults to **Automatic** for live modes only. Choose **Compact** or **Detailed** for simulated conditions too. Switch back to **Simulated** to stop requests. The wallpaper refreshes every 15 minutes and falls back to simulation when no usable data remains. See [Privacy](PRIVACY.md).
+The panel defaults to **Live only**. Choose **Compact** or **Detailed** for simulated conditions too. Switch back to **Simulated** to stop requests. The wallpaper refreshes every 15 minutes and falls back to simulation when no usable data remains. See [Privacy](PRIVACY.md).
 
 Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geocoding data by [GeoNames](https://www.geonames.org/).
 

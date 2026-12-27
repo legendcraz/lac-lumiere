@@ -920,7 +920,7 @@
         "user_weather_3": "Fog",
         "user_weather_4": "Rain",
         "user_weather_5": "Snow",
-        "user_weather_6": "Custom city (Open-Meteo)",
+        "user_weather_6": "Custom city",
         "user_wind": "Wind (%)",
         "user_precip": "Precipitation (%)",
         "user_fps": "Frame rate",
@@ -1061,7 +1061,7 @@
         "user_constellations_0": "Stars only",
         "user_constellations_1": "Show lines",
         "user_constellations_2": "Off",
-        "user_weathercity": "City, country code (Paris, FR)",
+        "user_weathercity": "City (e.g. Paris, FR)",
         "user_weatherinfo": "Weather panel",
         "user_weatherinfo_0": "Hidden",
         "user_weatherinfo_1": "Detailed",
@@ -1075,14 +1075,14 @@
         "user_quality_2": "Eco · up to 900p",
         "user_welcome": "Welcome card",
         "user_names_2": "On hover",
-        "user_names_3": "Introductions + hover",
+        "user_names_3": "Intro + hover",
         "user_welcome_0": "Off",
         "user_welcome_1": "Once",
-        "user_welcome_2": "Replay on selection",
-        "user_weatherinfo_2": "Automatic (live only)",
+        "user_welcome_2": "Replay",
+        "user_weatherinfo_2": "Live only",
         "user_weatherinfo_3": "Compact",
-        "user_weather_7": "My area (IP via GeoJS)",
-        "user_weather_8": "Magog, Canada (Open-Meteo)"
+        "user_weather_7": "GeoJS (by IP)",
+        "user_weather_8": "Magog, Canada"
       }
     }
   },
