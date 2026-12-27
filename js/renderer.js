@@ -13,7 +13,7 @@
    if(!c.globalAlpha)return;
    const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#ffb35a00');rect(x-r,y-r,2*r,2*r,g)}
  function at(x,y,s,fn){c.save();c.translate(x,y);c.scale(s,s);fn();c.restore()}
- const draw=town.draw={rect,oval,path,line,rand,grad,glow,at,get c(){return c},get L(){return L},get H(){return H},get T(){return T}};
+ const draw=town.draw={lamps:[134,483,817,1344,1582],rect,oval,path,line,rand,grad,glow,at,get c(){return c},get L(){return L},get H(){return H},get T(){return T}};
  // Small world-space layers share the main drawing helpers. Never retain old variants.
  const strips=new Map();
  draw.cached=(id,variant,x,y,w,h,paint)=>{
@@ -226,6 +226,14 @@
    let col=['#ff6864','#ffe875','#78f7d8','#ffac54'][Math.abs(i)%4];
    glow(x,y,12,col+'a0');oval(x,y,3,3,col);
  }
+ town.busSign=()=>{
+   at(1021,648,1,()=>{
+     rect(-2,-64,4,64,ink);rect(-14,-91,28,30,ink);
+     rect(-12,-89,24,26,'#337081');rect(-8,-85,16,15,cream);
+     rect(-6,-83,12,7,ink);
+     for(const x of [-5,5])oval(x,-69,2,2,cream);
+   });
+ };
  town.render=(s,t)=>{
    c=out;c.setTransform(scale,0,0,scale,-L*scale,-T*scale);
    sky(s,t);
@@ -240,16 +248,6 @@
    town.snowLayer(s,houses);
    town.cats(t,winter,s.dark);
    town.grove(t,s.wind);
-   for(let x of [106,465,817,1344,1582]){
-     rect(x-3,513,6,143,ink);rect(x-7,635,14,22,ink);rect(x-13,492,26,31,ink);
-     path(ink,x-19,493,x,478,x+19,493);rect(x-9,496,18,22,cream);
-   }
-   at(1021,648,1,()=>{
-     rect(-2,-64,4,64,ink);rect(-14,-91,28,30,ink);
-     rect(-12,-89,24,26,'#337081');rect(-8,-85,16,15,cream);
-     rect(-6,-83,12,7,ink);
-     for(const x of [-5,5])oval(x,-69,2,2,cream);
-   });
    town.snowman(s,t);
    for(const [x,y] of [[864,750],[979,680]])rect(x,y,4,57,"#fff2cdab");
    town.road(s,t);town.puddles(s,t);town.shadows(s);
@@ -277,14 +275,26 @@
    }
    if(strings.length)draw.cached("lights",0,-270,255,1090,192,()=>strings.forEach(([x,y],i)=>bulb(x,y,i)));
    if(s.light>.001){
-     c.globalAlpha=s.light;
-     for(let x of [106,465,817,1344,1582]){
-       glow(x,506,132,'#ff803458');glow(x,506,55,'#ffad49d0');rect(x-9,496,18,22,'#fffbc9');
-       line('#aa5145',1,x,496,x,518);line('#aa5145',1,x-9,503,x+9,503);
-     }
      c.globalAlpha=s.cafeOpen?s.light:0;
      for(let x of [554,646,742]){glow(x,565,109,'#ff732747');glow(x,551,36,'#ffdc7994')}
      c.shadowColor='#ff6033';c.shadowBlur=14*scale;c.fillStyle='#ffdab0';c.font='bold 23px Georgia';c.textAlign='center';c.fillText('C A F É',646,497);c.shadowBlur=0;c.globalAlpha=1;
+   }
+   // Keep the ironwork in front of shop lighting and pavement reflections.
+   for(const x of draw.lamps){
+     if(s.light>.001){
+       c.globalAlpha=s.light;
+       glow(x,506,132,'#ff803458');glow(x,506,55,'#ffad49d0');
+       c.globalAlpha=1;
+     }
+     oval(x,657,15,3,'#21193466');
+     rect(x-3,520,6,136,'#252137');
+     rect(x-2,522,1.5,114,'#a87959');
+     rect(x-6,635,12,21,ink);rect(x-9,653,18,4,ink);
+     rect(x-6,636,12,2,'#ac815c');
+     rect(x-7,522,14,4,ink);rect(x-13,492,26,31,ink);
+     path(ink,x-19,493,x,478,x+19,493);
+     rect(x-9,496,18,22,s.light>.5?'#fffbc9':cream);
+     line('#965444',1,x,496,x,518);line('#965444',1,x-9,503,x+9,503);
    }
    town.holidayStreet(s,t);
    town.park(s,t);town.entities(s,t);town.seasonAir(s,t);town.weather(s,t);town.finish(s,t);town.weatherBadge(s);

@@ -8,7 +8,7 @@
  town.climate=(s,t)=>{
    const cfg=town.settings,demo=town.demo?.(),override=cfg.stories===6&&cfg.people?4:demo?(demo[2]||1):cfg.weather;
    const live=town.localWeather(override===6);
-   const manual=override===6?0:override;
+   const manual=presets[override]?Number(override):0;
    s.live=live;
    const seasonChanged=season!==s.season;
    const changed=mode!==manual||seasonChanged;
@@ -70,7 +70,7 @@
    const {L}=town.draw;
    c.save();c.globalAlpha=s.wet;
    rect(L,675,1600-2*L,135,grad(675,810,'#aacdea52','#6580b027'));
-   for(const x of [106,465,646,817,1344,1582]){
+   for(const x of [...town.draw.lamps,646]){
      for(let i=0;i<46;i++){
        const y=rand(i+x),w=5+rand(i)*32;
        c.globalAlpha=s.wet*(1-y)*(.15+.65*s.light);

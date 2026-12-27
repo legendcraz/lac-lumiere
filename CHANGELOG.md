@@ -3,6 +3,8 @@
 ## 3.0.1 - Visual & Audio Polish
 
 - Keep street lamps in front of shop windows and space festive lights evenly below the star.
+- Restore visible lamp posts, park seating, birthday lettering and curbside signs.
+- Adjust passenger queues and keep outlying benches clear of tree trunks.
 - Clear the market stalls of trees, doorways and benches. Show the second stall only when it fits.
 
 - Reserve the lake recording for quiet nights, soften high frequencies and space out repeats.

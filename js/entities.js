@@ -314,7 +314,7 @@
      const count=holiday===7?Math.min(10,Math.ceil(town.settings.people/10)):holiday===1?2:4;
      for(let j=0;j<count;j++){
        const u=(t+j*3)%42;
-       const x=holiday===1?1130+j*26:holiday===7?1060+j*39:1352+j*32;
+       const x=holiday===1?1130+j*26:holiday===7?1060+j*38:1366+j*32;
        const approaching=u<6,leaving=u>34;
        const direction=j%2?-1:1;
        actors.push({x:x+direction*(approaching?(u-6)*23:leaving?(u-34)*22:0),
@@ -332,10 +332,10 @@
        const exit=person(bus.x+36,1,653,'exit');
        exit.opacity=0;exit.disembark=true;walkers.push(exit);bus.unloaded=true;
      }
-     if(!bus.riders)bus.riders=[0,1].map(i=>person(1030-i*21,1,633,'rider'));
+     if(!bus.riders)bus.riders=[0,1].map(i=>person(1040+i*40,1,633,'rider'));
      bus.riders.forEach((p,i)=>{
        const u=clamp(((bus.dwell||0)-.5-i*2)/2.3);
-       const x=1030-i*21;
+       const x=1040+i*40;
        step(p,x+(1058-x)*u-p.x,633+33*u-p.y);
        p.pose=u?'walk':'wait';p.opacity=clamp((1-u)*5)*clamp((R+115-bus.x)/90);
        if(u<1)actors.push(p);
@@ -366,14 +366,19 @@
      if(inset)actors[i]={...p,y:p.y-(p.y-630)*inset};
    }
    actors.sort((u,v)=>u.y-v.y);
-   town.signal(982,666,phase,s);
    let pos=0;
+   // Signs at the curb stand in front of pedestrians on the far sidewalk.
+   while(pos<actors.length&&actors[pos].y<648)town.person(actors[pos++],t,s);
+   town.busSign();
+   while(pos<actors.length&&actors[pos].y<666)town.person(actors[pos++],t,s);
+   town.signal(982,666,phase,s);
    for(const j of [1,0]){
      while(pos<actors.length&&actors[pos].y<(j?731:798))town.person(actors[pos++],t,s);
      if(j===1&&bay)town.vehicle(bay,t,s);
      for(const v of lanes[j]){town.vehicle(v,t,s);if(v.name&&people)town.nameTag(v,798)}
    }
    if(cycle){town.vehicle(cycle,t,s);if(cycle.name)town.nameTag(cycle,835)}
+   while(pos<actors.length&&actors[pos].y<826)town.person(actors[pos++],t,s);
    town.signal(853,826,phase,s);
    while(pos<actors.length)town.person(actors[pos++],t,s);
  };
